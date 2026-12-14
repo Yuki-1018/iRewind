@@ -1,0 +1,124 @@
+"tab.store" = "ストア";
+"tab.files" = "ファイル";
+"tab.settings" = "設定";
+
+"common.cancel" = "キャンセル";
+"common.ok" = "OK";
+"common.done" = "完了";
+"common.error" = "エラー";
+"common.refresh" = "再読み込み";
+"common.share" = "共有";
+"common.install" = "インストール";
+"common.working" = "処理中…";
+"common.delete" = "削除";
+"common.clear" = "消去";
+
+"search.placeholder" = "アプリ名またはBundle ID";
+"search.button" = "検索";
+"search.lookupBundle" = "Bundle IDを検索";
+"search.hint" = "App Storeを検索するか、Bundle ID（例: com.example.app）を入力して「Bundle IDを検索」をタップしてください。";
+"search.emptyResult" = "アプリが見つかりませんでした。";
+"search.failed" = "検索に失敗しました";
+
+"store.noAccountTitle" = "App Storeアカウントがありません";
+"store.noAccountMessage" = "まずこのデバイスのApp Storeにサインインするか（設定 → App Store）、設定タブで手動サインインしてください。ダウングレードには、そのアプリを所有するApple IDが必要です。";
+"store.sessionExpired" = "App Storeセッションの有効期限が切れました。再度サインインしてください。";
+"store.licenseRequired" = "このアプリは購入履歴にまだありません。";
+"store.free" = "無料";
+"store.purchaseFailed" = "このアプリを取得できませんでした。";
+
+"auth.sapRequired" = "Appleが署名付き認証アクション（SAP）を要求していますが、この方法では生成できません。代わりにデバイスのApp Storeにサインインしてください。";
+"auth.needsAuthCode" = "6桁の確認コードが必要です。入力して再度サインインしてください。";
+"auth.badCredentials" = "Apple IDまたはパスワードが正しくありません。";
+"auth.malformed" = "サインイン応答が不完全でした。再試行してください。";
+
+"versions.title" = "バージョン";
+"versions.loading" = "バージョンを読み込み中…";
+"versions.failed" = "バージョンを読み込めませんでした";
+"versions.tapHint" = "バージョンをタップするとダウンロード／インストール／復号できます。";
+"versions.downloadOnly" = "IPAをダウンロード";
+"versions.downloadInstall" = "ダウンロード＋インストール";
+
+"detail.downloading" = "%@ をダウンロード中…";
+"detail.downloaded" = "Documents/Downloads にダウンロードしました";
+"detail.decrypting" = "復号中…";
+"detail.decryptFailed" = "復号が完了しませんでした";
+"detail.installStarting" = "インストールを開始中…";
+"detail.installDone" = "インストールしました。";
+"detail.installLaunched" = "システムインストーラーに渡しました。";
+"detail.installFailed" = "インストールに失敗しました";
+"detail.verifyOk" = "検証OK：すべてのバイナリで cryptid が 0 です。";
+
+
+"files.title" = "ファイル";
+"files.downloads" = "ダウンロード";
+"files.noIPA" = "このフォルダにはまだ .ipa がありません。";
+"files.deleted" = "削除しました";
+
+"settings.account" = "アカウント";
+"settings.noAccount" = "未サインイン";
+"settings.email" = "Apple ID";
+"settings.password" = "パスワード";
+"settings.authCode" = "2ファクタ認証コード（6桁、任意）";
+"settings.signIn" = "サインイン";
+"settings.signOut" = "サインアウト（保存済みアカウント）";
+"settings.signInNote" = "初回サインインはAppleの確認データ（数百MB程度）の取得と端末上での準備を行うため、数分かかることがあります（進捗は設定→ログで確認できます）。iRewindを開いたままにしてください。その後Appleから2ファクタ認証コードが届くので、入力して再サインインしてください。Apple IDとパスワードはKeychainに保存され、次回から入力不要です。途中でキャンセルすることもできます。";
+"settings.cancelSignIn" = "サインインを中止";
+"settings.signedIn" = "サインイン済み";
+"settings.language" = "言語";
+"settings.languageNote" = "言語の変更はすぐに反映されます。";
+"settings.logTitle" = "ログ";
+"settings.viewLog" = "ログを表示";
+
+"language.system" = "システム";
+
+"files.noHelpers" = "ヘルパーはまだありません。ダウンロード済みIPAから作れます。";
+
+"helper.extract" = "IPAを展開中…";
+"helper.target" = "対象: %@ v%@ (%@)";
+"helper.embedding" = "対象アプリをヘルパーへ埋め込み中…（SC_Infoを含む）";
+"helper.copyingExe" = "ヘルパー実行ファイルを配置中…";
+"helper.resources" = "言語リソースをコピー中…";
+"helper.writingPlist" = "ヘルパー用Info.plistを作成中…";
+"helper.zipping" = "ヘルパーIPAを圧縮中…";
+"helper.done" = "完了: %@";
+"helper.warnNoSinf" = "警告: SC_Infoが見つかりません。このIPAからは復号できない可能性があります。";
+"helper.verify" = "検証: 実行ファイル=%@ 埋め込み=%@ SC_Info=%@";
+"helper.ok" = "OK";
+"helper.ng" = "NG";
+"helper.none" = "なし";
+"helper.failExtract" = "IPAの展開に失敗: %@";
+"helper.failNoApp" = "Payload内に.appが見つかりません。";
+"helper.failInfo" = "対象アプリのInfo.plistを読み込めませんでした。";
+"helper.failCopy" = "埋め込みに失敗: %@";
+"helper.failExe" = "自分の実行ファイルが見つかりません。";
+"helper.failExeCopy" = "実行ファイルのコピーに失敗: %@";
+"helper.failPlist" = "ヘルパーのInfo.plistを書けませんでした。";
+"helper.failZip" = "圧縮に失敗: %@";
+"helper.failVerify" = "生成したヘルパーIPAの検証に失敗しました。";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "同梱されたアプリを自動で復号します。終わったら復号済みIPAを Documents/Decrypted から共有し、このヘルパーは削除してください。";
+"helperMode.dataContainerWarn" = "警告: このヘルパーはシステムのBundleコンテナではなく、アプリのデータコンテナ（.appがDocumentsフォルダ内にある状態。例: LiveContainer）から実行されています。fairplaydはデータコンテナを読めないため、すべてのモードでENOMEMとなり復号できません。このヘルパーをAltStore、Sideloadly、TrollStoreでインストールし直して、バンドルがBundleコンテナに入るようにしてから再度開いてください。";
+"helperMode.doneTitle" = "復号が完了しました";
+"helperMode.failedTitle" = "復号に失敗しました";
+"helperMode.shareResult" = "復号済みIPAを共有";
+
+"home.title" = "ホーム";
+"home.welcome" = "何をしますか？";
+"home.downgrade" = "アプリをダウングレード";
+"home.downgradeDesc" = "App Storeから過去バージョンを選んでIPAをダウンロードします。";
+"home.makeHelper" = "復号ヘルパーを作る";
+"home.makeHelperDesc" = "ダウンロード済みIPA用です。署名ツールで入れたあと自動で復号するヘルパーを作ります。";
+"home.accountTitle" = "App Storeサインイン";
+"home.accountDevice" = "デバイスアカウントでサインイン済み（%@）";
+"home.accountSaved" = "保存済みアカウントでサインイン済み（%@）";
+"home.accountNone" = "未サインインです。ダウングレードにはApple IDが必要です。設定を開いてください。";
+
+"versions.makeHelper" = "復号ヘルパーを作る（おすすめ）";
+"files.makeHelper" = "復号ヘルパーを作る";
+"files.helpers" = "復号ヘルパー";
+"files.helpersInfo" = "ヘルパーとは、対象アプリを同梱したiRewindのコピーです。署名ツール（AltStore / Sideloadly / TrollStore）でインストールして開くと、対象をDocuments/Decryptedへ復号します。AppleのfairplaydはDocumentsのようなデータコンテナを読めないため、この経路が必要です。（復号済みIPAはファイルアプリのDocuments/Decryptedにあります）";
+"helperGuide.title" = "ヘルパーを作成しました";
+"helperGuide.steps" = "なぜヘルパーが必要なの？ Appleの復号サービス（fairplayd）はDocumentsのようなデータコンテナを読めないため、ダウンロードしたIPAをその場では復号できません。対象はインストール済みアプリのバンドル内にある必要があります。\n\n1. このヘルパーIPAを署名ツール（AltStore / Sideloadly / TrollStore）でインストールし、システムのBundleコンテナに入るようにします（LiveContainerのDocuments/Applicationsのようなデータコンテナ内インストールでは復号できません）。\n2. 「iRewind Helper」を開くと自動で復号します。サインイン中のApple IDが対象アプリを所有している必要があります。\n3. 結果は Documents/Decrypted から共有してください。\n4. 終わったらヘルパーは削除してOKです。";
+"helperGuide.share" = "ヘルパーIPAを共有";

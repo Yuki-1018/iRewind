@@ -1,0 +1,124 @@
+"tab.store" = "Tienda";
+"tab.files" = "Archivos";
+"tab.settings" = "Ajustes";
+
+"common.cancel" = "Cancelar";
+"common.ok" = "Aceptar";
+"common.done" = "Listo";
+"common.error" = "Error";
+"common.refresh" = "Actualizar";
+"common.share" = "Compartir";
+"common.install" = "Instalar";
+"common.working" = "Trabajando…";
+"common.delete" = "Eliminar";
+"common.clear" = "Borrar";
+
+"search.placeholder" = "Nombre de la app o ID de paquete";
+"search.button" = "Buscar";
+"search.lookupBundle" = "Buscar por ID de paquete";
+"search.hint" = "Busca en el App Store, o escribe un ID de paquete (p. ej., com.example.app) y toca “Buscar por ID de paquete”.";
+"search.emptyResult" = "No se encontraron apps.";
+"search.failed" = "Error en la búsqueda";
+
+"store.noAccountTitle" = "Sin cuenta del App Store";
+"store.noAccountMessage" = "Primero inicia sesión en el App Store en este dispositivo (Ajustes → App Store) o inicia sesión manualmente en la pestaña Ajustes. Para degradar necesitas un Apple ID que tenga esta app.";
+"store.sessionExpired" = "La sesión del App Store ha caducado. Vuelve a iniciar sesión.";
+"store.licenseRequired" = "Esta app aún no está en tu historial de compras.";
+"store.free" = "Gratis";
+"store.purchaseFailed" = "No se pudo adquirir esta app.";
+
+"auth.sapRequired" = "Apple exige una acción de autenticación firmada (SAP) que esta ruta del dispositivo no puede generar. Inicia sesión en el App Store del dispositivo.";
+"auth.needsAuthCode" = "Apple necesita un código de verificación de 6 dígitos. Ingrésalo y vuelve a iniciar sesión.";
+"auth.badCredentials" = "El Apple ID o la contraseña son incorrectos.";
+"auth.malformed" = "La respuesta de inicio de sesión estaba incompleta. Inténtalo de nuevo.";
+
+"versions.title" = "Versiones";
+"versions.loading" = "Cargando versiones…";
+"versions.failed" = "No se pudieron cargar las versiones";
+"versions.tapHint" = "Toca una versión para descargarla, instalarla o descifrarla.";
+"versions.downloadOnly" = "Descargar IPA";
+"versions.downloadInstall" = "Descargar e instalar";
+
+"detail.downloading" = "Descargando %@…";
+"detail.downloaded" = "Descargado en Documents/Downloads";
+"detail.decrypting" = "Descifrando…";
+"detail.decryptFailed" = "El descifrado no se completó";
+"detail.installStarting" = "Iniciando instalación…";
+"detail.installDone" = "Instalado.";
+"detail.installLaunched" = "Entregado al instalador del sistema.";
+"detail.installFailed" = "La instalación falló";
+"detail.verifyOk" = "Verificado: todos los binarios tienen cryptid 0.";
+
+
+"files.title" = "Archivos";
+"files.downloads" = "Descargas";
+"files.noIPA" = "Aún no hay ningún .ipa en esta carpeta.";
+"files.deleted" = "Eliminado";
+
+"settings.account" = "Cuenta";
+"settings.noAccount" = "Sin sesión iniciada";
+"settings.email" = "Apple ID";
+"settings.password" = "Contraseña";
+"settings.authCode" = "Código 2FA (6 dígitos, opcional)";
+"settings.signIn" = "Iniciar sesión";
+"settings.signOut" = "Cerrar sesión (cuenta guardada)";
+"settings.signInNote" = "El primer inicio de sesión descarga los datos de verificación de Apple (unos cientos de MB) y los prepara en el dispositivo, lo que puede tardar varios minutos (el progreso está en Ajustes → Registro). Mantén iRewind abierto. Después Apple enviará un código 2FA: ingrésalo y vuelve a iniciar sesión. Tu Apple ID y contraseña se guardan en el llavero para la próxima vez. Puedes cancelar en cualquier momento.";
+"settings.cancelSignIn" = "Cancelar inicio de sesión";
+"settings.signedIn" = "Sesión iniciada";
+"settings.language" = "Idioma";
+"settings.languageNote" = "El cambio de idioma se aplica de inmediato.";
+"settings.logTitle" = "Registro";
+"settings.viewLog" = "Ver registro";
+
+"language.system" = "Sistema";
+
+"files.noHelpers" = "Aún no hay ayudantes. Crea uno desde un IPA descargado.";
+
+"helper.extract" = "Extrayendo el IPA…";
+"helper.target" = "Objetivo: %@ v%@ (%@)";
+"helper.embedding" = "Incrustando la app objetivo (con SC_Info)…";
+"helper.copyingExe" = "Colocando el ejecutable del ayudante…";
+"helper.resources" = "Copiando los recursos de idioma…";
+"helper.writingPlist" = "Escribiendo el Info.plist del ayudante…";
+"helper.zipping" = "Comprimiendo el IPA del ayudante…";
+"helper.done" = "Listo: %@";
+"helper.warnNoSinf" = "Advertencia: no se encontró SC_Info. Puede que este IPA no se pueda descifrar.";
+"helper.verify" = "Verificación: ejecutable=%@ app incrustada=%@ SC_Info=%@";
+"helper.ok" = "OK";
+"helper.ng" = "NG";
+"helper.none" = "ausente";
+"helper.failExtract" = "Error al extraer el IPA: %@";
+"helper.failNoApp" = "No se encontró ningún .app en Payload.";
+"helper.failInfo" = "No se pudo leer el Info.plist de la app objetivo.";
+"helper.failCopy" = "Error al incrustar: %@";
+"helper.failExe" = "No se encontró el ejecutable propio.";
+"helper.failExeCopy" = "Error al copiar el ejecutable: %@";
+"helper.failPlist" = "No se pudo escribir el Info.plist del ayudante.";
+"helper.failZip" = "Error al comprimir: %@";
+"helper.failVerify" = "La verificación del IPA del ayudante generado falló.";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "Este ayudante descifra automáticamente la app incrustada. Cuando termine, comparte el IPA descifrado desde Documents/Decrypted y elimina este ayudante.";
+"helperMode.dataContainerWarn" = "Advertencia: este ayudante se está ejecutando desde un contenedor de datos de app (su .app vive en una carpeta Documents, p. ej. LiveContainer), no desde el contenedor Bundle del sistema. fairplayd no puede leer contenedores de datos, así que el descifrado fallará con ENOMEM en todos los modos. Instala este ayudante con AltStore, Sideloadly o TrollStore para que su paquete quede en el contenedor Bundle y vuelve a abrirlo.";
+"helperMode.doneTitle" = "Descifrado terminado";
+"helperMode.failedTitle" = "El descifrado falló";
+"helperMode.shareResult" = "Compartir IPA descifrado";
+
+"home.title" = "Inicio";
+"home.welcome" = "¿Qué quieres hacer?";
+"home.downgrade" = "Degradar una app";
+"home.downgradeDesc" = "Elige una versión anterior del App Store y descarga su IPA.";
+"home.makeHelper" = "Crear un ayudante de descifrado";
+"home.makeHelperDesc" = "Para un IPA descargado: crea un ayudante que lo descifra de forma fiable tras instalarlo con una herramienta de firma.";
+"home.accountTitle" = "Inicio de sesión en el App Store";
+"home.accountDevice" = "Sesión iniciada con la cuenta del dispositivo (%@)";
+"home.accountSaved" = "Sesión iniciada con una cuenta guardada (%@)";
+"home.accountNone" = "Sin sesión iniciada: para degradar necesitas tu Apple ID. Abre Ajustes.";
+
+"versions.makeHelper" = "Crear ayudante de descifrado (recomendado)";
+"files.makeHelper" = "Crear ayudante de descifrado";
+"files.helpers" = "Ayudantes de descifrado";
+"files.helpersInfo" = "Un ayudante es una copia de iRewind con la app objetivo incrustada. Instálalo con tu herramienta de firma (AltStore / Sideloadly / TrollStore) y ábrelo: descifra el objetivo en Documents/Decrypted. Esto es necesario porque fairplayd de Apple no puede leer contenedores de datos de apps como Documents. (Los IPA descifrados están en Documents/Decrypted, en la app Archivos.)";
+"helperGuide.title" = "Ayudante creado";
+"helperGuide.steps" = "¿Por qué un ayudante? El servicio de descifrado de Apple (fairplayd) no puede leer contenedores de datos de apps como Documents, así que un IPA descargado no puede descifrarse en el acto: el objetivo debe vivir dentro del paquete de una app instalada.\n\n1. Comparte este IPA del ayudante con tu herramienta de firma (AltStore / Sideloadly / TrollStore) e instálalo de forma que quede en el contenedor Bundle del sistema (instalarlo en un contenedor de datos, p. ej. Documents/Applications de LiveContainer, no puede descifrar).\n2. Abre “iRewind Helper”: descifra automáticamente. El Apple ID con sesión iniciada debe tener la app.\n3. Comparte el resultado desde Documents/Decrypted.\n4. Elimina el ayudante cuando termines.";
+"helperGuide.share" = "Compartir IPA del ayudante";

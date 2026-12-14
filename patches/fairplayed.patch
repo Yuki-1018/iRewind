@@ -1,0 +1,102 @@
+# iRewind deviations from FairPlayed fpcore.c @ bad7df138839b5e0ac8b9f20cc4689140b8436fb
+# (fat-slice alignment compensation + NULL/malloc guards; see fetch script)
+--- a/fpcore.c
++++ b/fpcore.c
+@@ -132,7 +132,7 @@
+     s->slice_off = off; s->slice_size = size;
+     s->cputype = mh.cputype; s->cpusubtype = mh.cpusubtype; s->filetype = mh.filetype;
+     if (mh.sizeofcmds > 16 * 1024 * 1024) { snprintf(err, errlen, "sizeofcmds too large"); return -1; }
+-    uint8_t *cmds = malloc(mh.sizeofcmds);
++    uint8_t *cmds = malloc(mh.sizeofcmds ? mh.sizeofcmds : 1);
+     if (!cmds || !pread_full(fd, cmds, mh.sizeofcmds, off + sizeof mh)) { free(cmds); snprintf(err, errlen, "short read (cmds)"); return -1; }
+     uint32_t pos = 0;
+     for (uint32_t i = 0; i < mh.ncmds && pos + 8 <= mh.sizeofcmds; i++) {
+@@ -154,12 +154,13 @@
+ }
+ 
+ int fp_parse(const char *path, fp_slice_t *slices, int max, int *count, char *err, size_t errlen) {
++    if (err && errlen) err[0] = '\0';
+     *count = 0;
+     int fd = open(path, O_RDONLY);
+-    if (fd < 0) { snprintf(err, errlen, "open: %s", strerror(errno)); return -1; }
++    if (fd < 0) { if (err) snprintf(err, errlen, "open: %s", strerror(errno)); return -1; }
+     struct stat st; fstat(fd, &st);
+     uint32_t magic = 0;
+-    if (!pread_full(fd, &magic, 4, 0)) { close(fd); snprintf(err, errlen, "short read"); return -1; }
++    if (!pread_full(fd, &magic, 4, 0)) { close(fd); if (err) snprintf(err, errlen, "short read"); return -1; }
+     int rc = 0;
+     if (magic == FAT_CIGAM || magic == FAT_CIGAM_64) {
+         bool is64 = magic == FAT_CIGAM_64;
+@@ -183,7 +184,7 @@
+         rc = parse_thin(fd, 0, (uint64_t)st.st_size, &slices[0], err, errlen);
+         if (rc == 0) *count = 1;
+     } else {
+-        snprintf(err, errlen, "not a 64-bit Mach-O (magic 0x%08x)", magic);
++        if (err) snprintf(err, errlen, "not a 64-bit Mach-O (magic 0x%08x)", magic);
+         rc = -1;
+     }
+     close(fd);
+@@ -198,26 +199,31 @@
+     double t0 = now_ms();
+     const uint64_t pg = (uint64_t)getpagesize();
+     if (!s->has_enc || s->cryptsize == 0) return -1;
+-    if (s->slice_off % pg) { res->mmap_errno = EINVAL; return -1; }
+-    if (s->cryptoff % pg) { res->mremap_errno = EINVAL; return -1; }
++    // iRewind: upstream requires page-aligned slice/crypt offsets. Keep a
++    // delta compensation for 4K-aligned fat slices on 16K-page devices:
++    // map from the floor page and offset the base; identical when aligned.
++    const uint64_t map_off = s->slice_off & ~(pg - 1);
++    const uint64_t delta = s->slice_off - map_off;
++    if ((delta + s->cryptoff) % pg) { res->mremap_errno = EINVAL; res->ms = now_ms() - t0; return -1; }
+ 
+     int fd = open(path, O_RDONLY);
+-    if (fd < 0) { res->mmap_errno = errno; return -1; }
++    if (fd < 0) { res->mmap_errno = errno; res->ms = now_ms() - t0; return -1; }
+ 
+     if (addsigs && s->cs_size) {
+         fsignatures_t fs = { .fs_file_start = (off_t)s->slice_off, .fs_blob_start = (void *)(uintptr_t)s->cs_off, .fs_blob_size = s->cs_size };
+         if (fcntl(fd, F_ADDFILESIGS_RETURN, &fs) == -1) res->sig_errno = errno;
+     }
+ 
+-    uint64_t map_len = ((uint64_t)s->cryptoff + s->cryptsize + pg - 1) & ~(pg - 1);
++    uint64_t map_len = (delta + (uint64_t)s->cryptoff + s->cryptsize + pg - 1) & ~(pg - 1);
+     int prot = PROT_READ | (mode == FP_MODE_RX_CID1 ? PROT_EXEC : 0);
+-    uint8_t *base = mmap(NULL, map_len, prot, MAP_PRIVATE, fd, (off_t)s->slice_off);
+-    if (base == MAP_FAILED) { res->mmap_errno = errno; close(fd); res->ms = now_ms() - t0; return -1; }
++    uint8_t *mapped = mmap(NULL, map_len, prot, MAP_PRIVATE, fd, (off_t)map_off);
++    if (mapped == MAP_FAILED) { res->mmap_errno = errno; close(fd); res->ms = now_ms() - t0; return -1; }
++    uint8_t *base = mapped + delta;
+ 
+     uint8_t *orig = malloc(s->cryptsize);
+     uint8_t *dec = out ? out : malloc(s->cryptsize);
+     if (!orig || !dec || !pread_full(fd, orig, s->cryptsize, (off_t)(s->slice_off + s->cryptoff))) {
+-        free(orig); if (!out) free(dec); munmap(base, map_len); close(fd); res->mmap_errno = EIO; return -1;
++        free(orig); if (!out) free(dec); munmap(mapped, map_len); close(fd); res->mmap_errno = EIO; res->ms = now_ms() - t0; return -1;
+     }
+ 
+     uint32_t cid = (mode == FP_MODE_R_CID2) ? 2 : 1;
+@@ -252,7 +258,7 @@
+ 
+     free(orig);
+     if (!out) free(dec);
+-    munmap(base, map_len);
++    munmap(mapped, map_len);
+     close(fd);
+     res->ms = now_ms() - t0;
+     return (res->mremap_ret == 0 && res->pages_ok == res->pages_total && res->changed) ? 0 : -1;
+@@ -311,6 +317,7 @@
+     int out = open(dst, O_WRONLY | O_CREAT | O_TRUNC, (st.st_mode & 0777) | 0600);
+     if (out < 0) { close(in); return -1; }
+     uint8_t *buf = malloc(1 << 20);
++    if (!buf) { close(in); close(out); return -1; }
+     ssize_t r; int rc = 0;
+     while ((r = read(in, buf, 1 << 20)) > 0) if (write(out, buf, (size_t)r) != r) { rc = -1; break; }
+     if (r < 0) rc = -1;
+@@ -334,6 +341,7 @@
+         const fp_slice_t *s = &sl[i];
+         if (!s->has_enc || s->cryptid == 0) continue;
+         uint8_t *dec = malloc(s->cryptsize);
++        if (!dec) { rc = -1; break; }
+         bool done = false;
+         for (size_t k = 0; k < sizeof order / sizeof order[0] && !done; k++) {
+             fp_attempt_t a; char d[512];

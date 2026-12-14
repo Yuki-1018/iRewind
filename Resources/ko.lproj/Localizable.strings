@@ -1,0 +1,124 @@
+"tab.store" = "스토어";
+"tab.files" = "파일";
+"tab.settings" = "설정";
+
+"common.cancel" = "취소";
+"common.ok" = "확인";
+"common.done" = "완료";
+"common.error" = "오류";
+"common.refresh" = "새로고침";
+"common.share" = "공유";
+"common.install" = "설치";
+"common.working" = "작업 중…";
+"common.delete" = "삭제";
+"common.clear" = "지우기";
+
+"search.placeholder" = "앱 이름 또는 번들 ID";
+"search.button" = "검색";
+"search.lookupBundle" = "번들 ID 조회";
+"search.hint" = "App Store를 검색하거나 번들 ID(예: com.example.app)를 입력하고 “번들 ID 조회”를 탭하세요.";
+"search.emptyResult" = "앱을 찾을 수 없습니다.";
+"search.failed" = "검색 실패";
+
+"store.noAccountTitle" = "App Store 계정 없음";
+"store.noAccountMessage" = "먼저 이 기기에서 App Store에 로그인하거나(설정 → App Store) 설정 탭에서 수동으로 로그인하세요. 다운그레이드하려면 해당 앱을 소유한 Apple ID가 필요합니다.";
+"store.sessionExpired" = "App Store 세션이 만료되었습니다. 다시 로그인하세요.";
+"store.licenseRequired" = "아직 구매 기록에 이 앱이 없습니다.";
+"store.free" = "무료";
+"store.purchaseFailed" = "이 앱을 가져오지 못했습니다.";
+
+"auth.sapRequired" = "Apple은 서명된 인증(SAP)을 요구하지만 이 기기 경로에서는 생성할 수 없습니다. 대신 기기의 App Store로 로그인하세요.";
+"auth.needsAuthCode" = "Apple의 6자리 인증 코드가 필요합니다. 입력하고 다시 로그인하세요.";
+"auth.badCredentials" = "Apple ID 또는 비밀번호가 올바르지 않습니다.";
+"auth.malformed" = "로그인 응답이 불완전합니다. 다시 시도하세요.";
+
+"versions.title" = "버전";
+"versions.loading" = "버전 로딩 중…";
+"versions.failed" = "버전을 로드하지 못했습니다";
+"versions.tapHint" = "버전을 탭해 다운로드, 설치 또는 복호화하세요.";
+"versions.downloadOnly" = "IPA 다운로드";
+"versions.downloadInstall" = "다운로드 + 설치";
+
+"detail.downloading" = "%@ 다운로드 중…";
+"detail.downloaded" = "Documents/Downloads에 다운로드됨";
+"detail.decrypting" = "복호화 중…";
+"detail.decryptFailed" = "복호화가 완료되지 않았습니다";
+"detail.installStarting" = "설치 시작 중…";
+"detail.installDone" = "설치되었습니다.";
+"detail.installLaunched" = "시스템 설치 프로그램에 넘겼습니다.";
+"detail.installFailed" = "설치 실패";
+"detail.verifyOk" = "확인됨: 모든 바이너리의 cryptid가 0입니다.";
+
+
+"files.title" = "파일";
+"files.downloads" = "다운로드";
+"files.noIPA" = "이 폴더에 아직 .ipa가 없습니다.";
+"files.deleted" = "삭제됨";
+
+"settings.account" = "계정";
+"settings.noAccount" = "로그인 안 됨";
+"settings.email" = "Apple ID";
+"settings.password" = "비밀번호";
+"settings.authCode" = "2FA 코드(6자리, 선택 사항)";
+"settings.signIn" = "로그인";
+"settings.signOut" = "로그아웃(저장된 계정)";
+"settings.signInNote" = "첫 로그인 시 Apple의 인증 데이터(수백 MB)를 다운로드해 기기에서 준비하므로 몇 분이 걸릴 수 있습니다(진행 상황은 설정 → 로그 참조). iRewind를 열어 두세요. 이후 Apple이 2FA 코드를 보냅니다: 입력하고 다시 로그인하세요. Apple ID와 비밀번호는 다음을 위해 키체인에 저장됩니다. 언제든 취소할 수 있습니다.";
+"settings.cancelSignIn" = "로그인 취소";
+"settings.signedIn" = "로그인됨";
+"settings.language" = "언어";
+"settings.languageNote" = "언어를 변경하면 즉시 적용됩니다.";
+"settings.logTitle" = "로그";
+"settings.viewLog" = "로그 보기";
+
+"language.system" = "시스템";
+
+"files.noHelpers" = "아직 헬퍼가 없습니다. 다운로드한 IPA에서 만드세요.";
+
+"helper.extract" = "IPA 압축 해제 중…";
+"helper.target" = "대상: %@ v%@ (%@)";
+"helper.embedding" = "대상 앱 삽입 중(SC_Info 포함)…";
+"helper.copyingExe" = "헬퍼 실행 파일 배치 중…";
+"helper.resources" = "언어 리소스 복사 중…";
+"helper.writingPlist" = "헬퍼 Info.plist 쓰는 중…";
+"helper.zipping" = "헬퍼 IPA 압축 중…";
+"helper.done" = "완료: %@";
+"helper.warnNoSinf" = "경고: SC_Info를 찾을 수 없습니다. 이 IPA는 복호화할 수 없을 수 있습니다.";
+"helper.verify" = "확인: 실행 파일=%@ 삽입된 앱=%@ SC_Info=%@";
+"helper.ok" = "정상";
+"helper.ng" = "비정상";
+"helper.none" = "없음";
+"helper.failExtract" = "IPA 압축 해제 실패: %@";
+"helper.failNoApp" = "Payload 아래에 .app이 없습니다.";
+"helper.failInfo" = "대상 앱의 Info.plist를 읽을 수 없습니다.";
+"helper.failCopy" = "삽입 실패: %@";
+"helper.failExe" = "자체 실행 파일을 찾을 수 없습니다.";
+"helper.failExeCopy" = "실행 파일 복사 실패: %@";
+"helper.failPlist" = "헬퍼 Info.plist를 쓸 수 없습니다.";
+"helper.failZip" = "압축 실패: %@";
+"helper.failVerify" = "생성된 헬퍼 IPA 확인에 실패했습니다.";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "이 헬퍼는 내장된 앱을 자동으로 복호화합니다. 완료되면 Documents/Decrypted에서 복호화된 IPA를 공유하고 헬퍼를 삭제하세요.";
+"helperMode.dataContainerWarn" = "경고: 이 헬퍼는 시스템 Bundle 컨테이너가 아닌 앱 데이터 컨테이너(예: LiveContainer의 Documents/Applications)에서 실행 중입니다. fairplayd는 데이터 컨테이너를 읽을 수 없어 모든 모드에서 ENOMEM으로 실패합니다. AltStore, Sideloadly 또는 TrollStore로 헬퍼를 다시 설치해 Bundle 컨테이너에 넣은 뒤 다시 여세요.";
+"helperMode.doneTitle" = "복호화 완료";
+"helperMode.failedTitle" = "복호화 실패";
+"helperMode.shareResult" = "복호화된 IPA 공유";
+
+"home.title" = "홈";
+"home.welcome" = "무엇을 하시겠어요?";
+"home.downgrade" = "앱 다운그레이드";
+"home.downgradeDesc" = "App Store에서 이전 버전을 골라 IPA를 다운로드합니다.";
+"home.makeHelper" = "복호화 헬퍼 만들기";
+"home.makeHelperDesc" = "다운로드한 IPA용: 서명 도구로 설치한 뒤 안정적으로 복호화하는 헬퍼를 만듭니다.";
+"home.accountTitle" = "App Store 로그인";
+"home.accountDevice" = "기기 계정으로 로그인됨(%@)";
+"home.accountSaved" = "저장된 계정으로 로그인됨(%@)";
+"home.accountNone" = "로그인 안 됨 — 다운그레이드하려면 Apple ID가 필요합니다. 설정을 여세요.";
+
+"versions.makeHelper" = "복호화 헬퍼 만들기(권장)";
+"files.makeHelper" = "복호화 헬퍼 만들기";
+"files.helpers" = "복호화 헬퍼";
+"files.helpersInfo" = "헬퍼는 대상 앱이 내장된 iRewind 복사본입니다. 서명 도구(AltStore / Sideloadly / TrollStore)로 설치해 열고 실행하면 대상 앱을 Documents/Decrypted로 복호화합니다. Apple의 fairplayd는 Documents 같은 데이터 컨테이너를 읽을 수 없어 이 방식이 필요합니다. (복호화된 IPA는 파일 앱의 Documents/Decrypted에 있습니다.)";
+"helperGuide.title" = "헬퍼가 생성되었습니다";
+"helperGuide.steps" = "헬퍼가 필요한 이유: Apple의 복호화 서비스(fairplayd)는 Documents 같은 데이터 컨테이너를 읽을 수 없어 다운로드한 IPA를 그 자리에서 복호화할 수 없습니다. 대상은 설치된 앱 번들 안에 있어야 합니다.\n\n1. 이 헬퍼 IPA를 서명 도구(AltStore / Sideloadly / TrollStore)로 공유하고 시스템 Bundle 컨테이너에 설치되도록 하세요(데이터 컨테이너에 설치하면 복호화할 수 없습니다. 예: LiveContainer의 Documents/Applications).\n2. “iRewind Helper”를 열면 자동으로 복호화됩니다. 로그인한 Apple ID가 해당 앱을 소유해야 합니다.\n3. 결과는 Documents/Decrypted에서 공유하세요.\n4. 완료 후 헬퍼를 삭제하세요.";
+"helperGuide.share" = "헬퍼 IPA 공유";

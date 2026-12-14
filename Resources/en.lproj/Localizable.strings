@@ -1,0 +1,124 @@
+"tab.store" = "Store";
+"tab.files" = "Files";
+"tab.settings" = "Settings";
+
+"common.cancel" = "Cancel";
+"common.ok" = "OK";
+"common.done" = "Done";
+"common.error" = "Error";
+"common.refresh" = "Refresh";
+"common.share" = "Share";
+"common.install" = "Install";
+"common.working" = "Working…";
+"common.delete" = "Delete";
+"common.clear" = "Clear";
+
+"search.placeholder" = "App name or bundle ID";
+"search.button" = "Search";
+"search.lookupBundle" = "Look up bundle ID";
+"search.hint" = "Search the App Store, or type a bundle ID (e.g. com.example.app) and tap “Look up bundle ID”.";
+"search.emptyResult" = "No apps found.";
+"search.failed" = "Search failed";
+
+"store.noAccountTitle" = "No App Store account";
+"store.noAccountMessage" = "Sign in to the App Store on this device first (Settings → App Store), or sign in manually in the Settings tab. Downgrading needs an Apple ID that owns this app.";
+"store.sessionExpired" = "The App Store session has expired. Sign in again.";
+"store.licenseRequired" = "This app is not in your purchase history yet.";
+"store.free" = "Free";
+"store.purchaseFailed" = "Could not acquire this app.";
+
+"auth.sapRequired" = "Apple requires a signed authentication action (SAP) that this device path cannot produce. Sign in to the App Store on the device instead.";
+"auth.needsAuthCode" = "Apple needs a 6-digit verification code. Enter it and sign in again.";
+"auth.badCredentials" = "Apple ID or password is incorrect.";
+"auth.malformed" = "Sign-in response was incomplete. Try again.";
+
+"versions.title" = "Versions";
+"versions.loading" = "Loading versions…";
+"versions.failed" = "Could not load versions";
+"versions.tapHint" = "Tap a version to download, install, or decrypt it.";
+"versions.downloadOnly" = "Download IPA";
+"versions.downloadInstall" = "Download + Install";
+
+"detail.downloading" = "Downloading %@…";
+"detail.downloaded" = "Downloaded to Documents/Downloads";
+"detail.decrypting" = "Decrypting…";
+"detail.decryptFailed" = "Decryption did not complete";
+"detail.installStarting" = "Starting installation…";
+"detail.installDone" = "Installed.";
+"detail.installLaunched" = "Handed to the system installer.";
+"detail.installFailed" = "Installation failed";
+"detail.verifyOk" = "Verified: all binaries report cryptid 0.";
+
+
+"files.title" = "Files";
+"files.downloads" = "Downloads";
+"files.noIPA" = "No .ipa in this folder yet.";
+"files.deleted" = "Deleted";
+
+"settings.account" = "Account";
+"settings.noAccount" = "Not signed in";
+"settings.email" = "Apple ID";
+"settings.password" = "Password";
+"settings.authCode" = "2FA code (6 digits, optional)";
+"settings.signIn" = "Sign in";
+"settings.signOut" = "Sign out (saved account)";
+"settings.signInNote" = "The first sign-in downloads Apple's verification data (a few hundred MB) and prepares it on-device, which can take several minutes (progress is in Settings → Log). Keep iRewind open. Apple will then send a 2FA code: enter it and sign in again. Your Apple ID and password are saved in the Keychain for next time. You can cancel anytime.";
+"settings.cancelSignIn" = "Cancel sign-in";
+"settings.signedIn" = "Signed in";
+"settings.language" = "Language";
+"settings.languageNote" = "Language changes apply immediately.";
+"settings.logTitle" = "Log";
+"settings.viewLog" = "View log";
+
+"language.system" = "System";
+
+"files.noHelpers" = "No helpers yet. Make one from a downloaded IPA.";
+
+"helper.extract" = "Extracting IPA…";
+"helper.target" = "Target: %@ v%@ (%@)";
+"helper.embedding" = "Embedding the target app (with SC_Info)…";
+"helper.copyingExe" = "Placing the helper executable…";
+"helper.resources" = "Copying language resources…";
+"helper.writingPlist" = "Writing helper Info.plist…";
+"helper.zipping" = "Compressing helper IPA…";
+"helper.done" = "Done: %@";
+"helper.warnNoSinf" = "Warning: SC_Info not found. This IPA may not be decryptable.";
+"helper.verify" = "Verify: executable=%@ embedded app=%@ SC_Info=%@";
+"helper.ok" = "OK";
+"helper.ng" = "NG";
+"helper.none" = "missing";
+"helper.failExtract" = "Failed to extract IPA: %@";
+"helper.failNoApp" = "No .app found under Payload.";
+"helper.failInfo" = "Could not read the target app's Info.plist.";
+"helper.failCopy" = "Embedding failed: %@";
+"helper.failExe" = "Own executable not found.";
+"helper.failExeCopy" = "Failed to copy executable: %@";
+"helper.failPlist" = "Could not write helper Info.plist.";
+"helper.failZip" = "Compression failed: %@";
+"helper.failVerify" = "Verification of the generated helper IPA failed.";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "This helper decrypts the embedded app automatically. When it finishes, share the decrypted IPA from Documents/Decrypted, then delete this helper.";
+"helperMode.dataContainerWarn" = "Warning: this helper is running from an app data container (its .app lives under a Documents folder, e.g. LiveContainer), not from the system Bundle container. fairplayd cannot read data containers, so decryption will fail with ENOMEM in every mode. Install this helper with AltStore, Sideloadly, or TrollStore so its bundle lands in the Bundle container, then open it again.";
+"helperMode.doneTitle" = "Decryption finished";
+"helperMode.failedTitle" = "Decryption failed";
+"helperMode.shareResult" = "Share decrypted IPA";
+
+"home.title" = "Home";
+"home.welcome" = "What do you want to do?";
+"home.downgrade" = "Downgrade an app";
+"home.downgradeDesc" = "Pick an older version from the App Store and download its IPA.";
+"home.makeHelper" = "Make a decrypt helper";
+"home.makeHelperDesc" = "For a downloaded IPA: builds a helper that decrypts it reliably after you install it with a signing tool.";
+"home.accountTitle" = "App Store sign-in";
+"home.accountDevice" = "Signed in with the device account (%@)";
+"home.accountSaved" = "Signed in with a saved account (%@)";
+"home.accountNone" = "Not signed in — downgrading needs your Apple ID. Open Settings.";
+
+"versions.makeHelper" = "Make decrypt helper (recommended)";
+"files.makeHelper" = "Make decrypt helper";
+"files.helpers" = "Decrypt helpers";
+"files.helpersInfo" = "A helper is a copy of iRewind with the target app embedded. Install it with your signing tool (AltStore / Sideloadly / TrollStore) and open it — it decrypts the target into Documents/Decrypted. This is needed because Apple’s fairplayd cannot read app data containers like Documents. (Decrypted IPAs live in Documents/Decrypted, in the Files app.)";
+"helperGuide.title" = "Helper created";
+"helperGuide.steps" = "Why a helper? Apple's decryption service (fairplayd) cannot read app data containers like Documents, so a downloaded IPA cannot be decrypted in place — the target must live inside an installed app's bundle.\n\n1. Share this helper IPA to your signing tool (AltStore / Sideloadly / TrollStore) and install it so it lands in the system Bundle container (installing into a data container, e.g. LiveContainer's Documents/Applications, cannot decrypt).\n2. Open “iRewind Helper” — it decrypts automatically. The signed-in Apple ID must own the app.\n3. Share the result from Documents/Decrypted.\n4. Delete the helper when done.";
+"helperGuide.share" = "Share helper IPA";

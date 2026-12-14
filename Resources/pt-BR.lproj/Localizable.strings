@@ -1,0 +1,124 @@
+"tab.store" = "Loja";
+"tab.files" = "Arquivos";
+"tab.settings" = "Ajustes";
+
+"common.cancel" = "Cancelar";
+"common.ok" = "OK";
+"common.done" = "Concluído";
+"common.error" = "Erro";
+"common.refresh" = "Atualizar";
+"common.share" = "Compartilhar";
+"common.install" = "Instalar";
+"common.working" = "Trabalhando…";
+"common.delete" = "Excluir";
+"common.clear" = "Limpar";
+
+"search.placeholder" = "Nome do app ou ID do pacote";
+"search.button" = "Buscar";
+"search.lookupBundle" = "Buscar por ID do pacote";
+"search.hint" = "Busque na App Store ou digite um ID de pacote (ex.: com.example.app) e toque em “Buscar por ID do pacote”.";
+"search.emptyResult" = "Nenhum app encontrado.";
+"search.failed" = "A busca falhou";
+
+"store.noAccountTitle" = "Sem conta na App Store";
+"store.noAccountMessage" = "Primeiro entre na App Store neste dispositivo (Ajustes → App Store) ou entre manualmente na aba Ajustes. Para fazer downgrade, você precisa de um Apple ID que tenha este app.";
+"store.sessionExpired" = "A sessão da App Store expirou. Entre novamente.";
+"store.licenseRequired" = "Este app ainda não está no seu histórico de compras.";
+"store.free" = "Grátis";
+"store.purchaseFailed" = "Não foi possível adquirir este app.";
+
+"auth.sapRequired" = "A Apple exige uma ação de autenticação assinada (SAP) que este caminho no dispositivo não consegue produzir. Em vez disso, entre na App Store do dispositivo.";
+"auth.needsAuthCode" = "A Apple precisa de um código de verificação de 6 dígitos. Digite-o e entre novamente.";
+"auth.badCredentials" = "Apple ID ou senha incorretos.";
+"auth.malformed" = "A resposta de login estava incompleta. Tente de novo.";
+
+"versions.title" = "Versões";
+"versions.loading" = "Carregando versões…";
+"versions.failed" = "Não foi possível carregar as versões";
+"versions.tapHint" = "Toque em uma versão para baixar, instalar ou descriptografar.";
+"versions.downloadOnly" = "Baixar IPA";
+"versions.downloadInstall" = "Baixar + instalar";
+
+"detail.downloading" = "Baixando %@…";
+"detail.downloaded" = "Baixado para Documents/Downloads";
+"detail.decrypting" = "Descriptografando…";
+"detail.decryptFailed" = "A descriptografia não foi concluída";
+"detail.installStarting" = "Iniciando a instalação…";
+"detail.installDone" = "Instalado.";
+"detail.installLaunched" = "Entregue ao instalador do sistema.";
+"detail.installFailed" = "A instalação falhou";
+"detail.verifyOk" = "Verificado: todos os binários têm cryptid 0.";
+
+
+"files.title" = "Arquivos";
+"files.downloads" = "Downloads";
+"files.noIPA" = "Ainda não há .ipa nesta pasta.";
+"files.deleted" = "Excluído";
+
+"settings.account" = "Conta";
+"settings.noAccount" = "Sem login";
+"settings.email" = "Apple ID";
+"settings.password" = "Senha";
+"settings.authCode" = "Código 2FA (6 dígitos, opcional)";
+"settings.signIn" = "Entrar";
+"settings.signOut" = "Sair (conta salva)";
+"settings.signInNote" = "O primeiro login baixa os dados de verificação da Apple (alguns centenas de MB) e os prepara no dispositivo, o que pode levar vários minutos (o progresso está em Ajustes → Registro). Mantenha o iRewind aberto. Depois a Apple enviará um código 2FA: digite-o e entre novamente. Seu Apple ID e senha são salvos no Keychain para a próxima vez. Você pode cancelar a qualquer momento.";
+"settings.cancelSignIn" = "Cancelar login";
+"settings.signedIn" = "Conectado";
+"settings.language" = "Idioma";
+"settings.languageNote" = "A mudança de idioma é aplicada imediatamente.";
+"settings.logTitle" = "Registro";
+"settings.viewLog" = "Ver registro";
+
+"language.system" = "Sistema";
+
+"files.noHelpers" = "Nenhum auxiliar ainda. Crie um a partir de um IPA baixado.";
+
+"helper.extract" = "Extraindo o IPA…";
+"helper.target" = "Alvo: %@ v%@ (%@)";
+"helper.embedding" = "Incorporando o app alvo (com SC_Info)…";
+"helper.copyingExe" = "Posicionando o executável do auxiliar…";
+"helper.resources" = "Copiando os recursos de idioma…";
+"helper.writingPlist" = "Gravando o Info.plist do auxiliar…";
+"helper.zipping" = "Comprimindo o IPA do auxiliar…";
+"helper.done" = "Concluído: %@";
+"helper.warnNoSinf" = "Aviso: SC_Info não encontrado. Este IPA pode não ser descriptografável.";
+"helper.verify" = "Verificar: executável=%@ app incorporado=%@ SC_Info=%@";
+"helper.ok" = "OK";
+"helper.ng" = "NG";
+"helper.none" = "ausente";
+"helper.failExtract" = "Falha ao extrair o IPA: %@";
+"helper.failNoApp" = "Nenhum .app encontrado em Payload.";
+"helper.failInfo" = "Não foi possível ler o Info.plist do app alvo.";
+"helper.failCopy" = "Falha ao incorporar: %@";
+"helper.failExe" = "Executável próprio não encontrado.";
+"helper.failExeCopy" = "Falha ao copiar o executável: %@";
+"helper.failPlist" = "Não foi possível gravar o Info.plist do auxiliar.";
+"helper.failZip" = "Falha ao comprimir: %@";
+"helper.failVerify" = "A verificação do IPA do auxiliar gerado falhou.";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "Este auxiliar descriptografa automaticamente o app incorporado. Quando terminar, compartilhe o IPA descriptografado de Documents/Decrypted e exclua este auxiliar.";
+"helperMode.dataContainerWarn" = "Aviso: este auxiliar está sendo executado a partir de um contêiner de dados de app (seu .app está em uma pasta Documents, ex.: LiveContainer), não do contêiner Bundle do sistema. O fairplayd não consegue ler contêineres de dados, então a descriptografia falhará com ENOMEM em todos os modos. Instale este auxiliar com AltStore, Sideloadly ou TrollStore para que seu pacote fique no contêiner Bundle e abra-o novamente.";
+"helperMode.doneTitle" = "Descriptografia concluída";
+"helperMode.failedTitle" = "A descriptografia falhou";
+"helperMode.shareResult" = "Compartilhar IPA descriptografado";
+
+"home.title" = "Início";
+"home.welcome" = "O que você quer fazer?";
+"home.downgrade" = "Fazer downgrade de um app";
+"home.downgradeDesc" = "Escolha uma versão mais antiga na App Store e baixe o IPA dela.";
+"home.makeHelper" = "Criar um auxiliar de descriptografia";
+"home.makeHelperDesc" = "Para um IPA baixado: cria um auxiliar que o descriptografa de forma confiável após você instalá-lo com uma ferramenta de assinatura.";
+"home.accountTitle" = "Login na App Store";
+"home.accountDevice" = "Conectado com a conta do dispositivo (%@)";
+"home.accountSaved" = "Conectado com uma conta salva (%@)";
+"home.accountNone" = "Sem login — para fazer downgrade você precisa do seu Apple ID. Abra os Ajustes.";
+
+"versions.makeHelper" = "Criar auxiliar de descriptografia (recomendado)";
+"files.makeHelper" = "Criar auxiliar de descriptografia";
+"files.helpers" = "Auxiliares de descriptografia";
+"files.helpersInfo" = "Um auxiliar é uma cópia do iRewind com o app alvo incorporado. Instale-o com sua ferramenta de assinatura (AltStore / Sideloadly / TrollStore) e abra-o — ele descriptografa o alvo em Documents/Decrypted. Isso é necessário porque o fairplayd da Apple não consegue ler contêineres de dados de apps como Documents. (Os IPAs descriptografados ficam em Documents/Decrypted, no app Arquivos.)";
+"helperGuide.title" = "Auxiliar criado";
+"helperGuide.steps" = "Por que um auxiliar? O serviço de descriptografia da Apple (fairplayd) não consegue ler contêineres de dados de apps como Documents, então um IPA baixado não pode ser descriptografado no local — o alvo precisa ficar dentro do pacote de um app instalado.\n\n1. Compartilhe este IPA do auxiliar com sua ferramenta de assinatura (AltStore / Sideloadly / TrollStore) e instale-o de forma que ele fique no contêiner Bundle do sistema (instalar em um contêiner de dados, como Documents/Applications do LiveContainer, não consegue descriptografar).\n2. Abra “iRewind Helper” — ele descriptografa automaticamente. O Apple ID conectado precisa ter o app.\n3. Compartilhe o resultado de Documents/Decrypted.\n4. Exclua o auxiliar quando terminar.";
+"helperGuide.share" = "Compartilhar IPA do auxiliar";

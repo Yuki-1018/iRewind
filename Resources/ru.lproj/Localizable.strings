@@ -1,0 +1,124 @@
+"tab.store" = "Магазин";
+"tab.files" = "Файлы";
+"tab.settings" = "Настройки";
+
+"common.cancel" = "Отмена";
+"common.ok" = "ОК";
+"common.done" = "Готово";
+"common.error" = "Ошибка";
+"common.refresh" = "Обновить";
+"common.share" = "Поделиться";
+"common.install" = "Установить";
+"common.working" = "Работает…";
+"common.delete" = "Удалить";
+"common.clear" = "Очистить";
+
+"search.placeholder" = "Название приложения или Bundle ID";
+"search.button" = "Найти";
+"search.lookupBundle" = "Поиск по Bundle ID";
+"search.hint" = "Ищите в App Store или введите Bundle ID (например, com.example.app) и нажмите «Поиск по Bundle ID».";
+"search.emptyResult" = "Приложения не найдены.";
+"search.failed" = "Поиск не удался";
+
+"store.noAccountTitle" = "Нет аккаунта App Store";
+"store.noAccountMessage" = "Сначала войдите в App Store на этом устройстве (Настройки → App Store) или войдите вручную на вкладке «Настройки». Для понижения версии нужен Apple ID, которому принадлежит это приложение.";
+"store.sessionExpired" = "Сессия App Store истекла. Войдите снова.";
+"store.licenseRequired" = "Этого приложения ещё нет в вашей истории покупок.";
+"store.free" = "Бесплатно";
+"store.purchaseFailed" = "Не удалось получить это приложение.";
+
+"auth.sapRequired" = "Apple требует подписанное действие аутентификации (SAP), которое этот путь на устройстве не может создать. Вместо этого войдите через App Store на устройстве.";
+"auth.needsAuthCode" = "Apple нужен 6-значный код подтверждения. Введите его и войдите снова.";
+"auth.badCredentials" = "Неверный Apple ID или пароль.";
+"auth.malformed" = "Ответ входа был неполным. Попробуйте снова.";
+
+"versions.title" = "Версии";
+"versions.loading" = "Загрузка версий…";
+"versions.failed" = "Не удалось загрузить версии";
+"versions.tapHint" = "Нажмите на версию, чтобы загрузить, установить или расшифровать её.";
+"versions.downloadOnly" = "Загрузить IPA";
+"versions.downloadInstall" = "Загрузить и установить";
+
+"detail.downloading" = "Загрузка %@…";
+"detail.downloaded" = "Загружено в Documents/Downloads";
+"detail.decrypting" = "Расшифровка…";
+"detail.decryptFailed" = "Расшифровка не завершена";
+"detail.installStarting" = "Начало установки…";
+"detail.installDone" = "Установлено.";
+"detail.installLaunched" = "Передано системному установщику.";
+"detail.installFailed" = "Установка не удалась";
+"detail.verifyOk" = "Проверено: у всех бинарников cryptid равен 0.";
+
+
+"files.title" = "Файлы";
+"files.downloads" = "Загрузки";
+"files.noIPA" = "В этой папке пока нет .ipa.";
+"files.deleted" = "Удалено";
+
+"settings.account" = "Учётная запись";
+"settings.noAccount" = "Не выполнен вход";
+"settings.email" = "Apple ID";
+"settings.password" = "Пароль";
+"settings.authCode" = "Код 2FA (6 цифр, необязательно)";
+"settings.signIn" = "Войти";
+"settings.signOut" = "Выйти (сохранённый аккаунт)";
+"settings.signInNote" = "При первом входе загружаются данные проверки Apple (несколько сотен МБ) и готовятся на устройстве — это может занять несколько минут (прогресс: Настройки → Журнал). Не закрывайте iRewind. Затем Apple пришлёт код 2FA: введите его и войдите снова. Ваш Apple ID и пароль сохраняются в Keychain для следующего раза. Отменить можно в любой момент.";
+"settings.cancelSignIn" = "Отменить вход";
+"settings.signedIn" = "Выполнен вход";
+"settings.language" = "Язык";
+"settings.languageNote" = "Смена языка применяется сразу.";
+"settings.logTitle" = "Журнал";
+"settings.viewLog" = "Показать журнал";
+
+"language.system" = "Системный";
+
+"files.noHelpers" = "Пока нет помощников. Создайте из загруженного IPA.";
+
+"helper.extract" = "Распаковка IPA…";
+"helper.target" = "Цель: %@ v%@ (%@)";
+"helper.embedding" = "Встраивание целевого приложения (с SC_Info)…";
+"helper.copyingExe" = "Размещение исполняемого файла помощника…";
+"helper.resources" = "Копирование языковых ресурсов…";
+"helper.writingPlist" = "Запись Info.plist помощника…";
+"helper.zipping" = "Сжатие IPA помощника…";
+"helper.done" = "Готово: %@";
+"helper.warnNoSinf" = "Предупреждение: SC_Info не найден. Этот IPA может быть невозможно расшифровать.";
+"helper.verify" = "Проверка: исполняемый=%@ встроенное приложение=%@ SC_Info=%@";
+"helper.ok" = "OK";
+"helper.ng" = "NG";
+"helper.none" = "отсутствует";
+"helper.failExtract" = "Не удалось распаковать IPA: %@";
+"helper.failNoApp" = "В Payload не найдено .app.";
+"helper.failInfo" = "Не удалось прочитать Info.plist целевого приложения.";
+"helper.failCopy" = "Ошибка встраивания: %@";
+"helper.failExe" = "Собственный исполняемый файл не найден.";
+"helper.failExeCopy" = "Ошибка копирования исполняемого файла: %@";
+"helper.failPlist" = "Не удалось записать Info.plist помощника.";
+"helper.failZip" = "Ошибка сжатия: %@";
+"helper.failVerify" = "Проверка созданного IPA помощника не пройдена.";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "Этот помощник автоматически расшифровывает встроенное приложение. Когда закончите, поделитесь расшифрованным IPA из Documents/Decrypted и удалите помощника.";
+"helperMode.dataContainerWarn" = "Предупреждение: этот помощник запущен из контейнера данных приложения (его .app находится в папке Documents, например LiveContainer), а не из системного контейнера Bundle. fairplayd не может читать контейнеры данных, поэтому расшифровка завершится с ENOMEM во всех режимах. Установите помощника через AltStore, Sideloadly или TrollStore, чтобы его пакет попал в контейнер Bundle, и откройте снова.";
+"helperMode.doneTitle" = "Расшифровка завершена";
+"helperMode.failedTitle" = "Расшифровка не удалась";
+"helperMode.shareResult" = "Поделиться расшифрованным IPA";
+
+"home.title" = "Главная";
+"home.welcome" = "Что вы хотите сделать?";
+"home.downgrade" = "Понизить версию приложения";
+"home.downgradeDesc" = "Выберите старую версию из App Store и загрузите её IPA.";
+"home.makeHelper" = "Создать помощника для расшифровки";
+"home.makeHelperDesc" = "Для загруженного IPA: создаёт помощника, который надёжно расшифрует его после установки вашим инструментом подписи.";
+"home.accountTitle" = "Вход в App Store";
+"home.accountDevice" = "Вход выполнен с аккаунтом устройства (%@)";
+"home.accountSaved" = "Вход выполнен с сохранённым аккаунтом (%@)";
+"home.accountNone" = "Вход не выполнен — для понижения версии нужен ваш Apple ID. Откройте Настройки.";
+
+"versions.makeHelper" = "Создать помощника для расшифровки (рекомендуется)";
+"files.makeHelper" = "Создать помощника для расшифровки";
+"files.helpers" = "Помощники для расшифровки";
+"files.helpersInfo" = "Помощник — это копия iRewind со встроенным целевым приложением. Установите его вашим инструментом подписи (AltStore / Sideloadly / TrollStore) и откройте — он расшифрует цель в Documents/Decrypted. Это нужно потому, что fairplayd от Apple не может читать контейнеры данных приложений, такие как Documents. (Расшифрованные IPA находятся в Documents/Decrypted в приложении «Файлы».)";
+"helperGuide.title" = "Помощник создан";
+"helperGuide.steps" = "Зачем помощник? Служба расшифровки Apple (fairplayd) не может читать контейнеры данных приложений, такие как Documents, поэтому загруженный IPA нельзя расшифровать на месте — цель должна находиться внутри пакета установленного приложения.\n\n1. Поделитесь этим IPA помощника с вашим инструментом подписи (AltStore / Sideloadly / TrollStore) и установите так, чтобы он попал в системный контейнер Bundle (установка в контейнер данных, например Documents/Applications в LiveContainer, не позволит расшифровать).\n2. Откройте «iRewind Helper» — он расшифрует автоматически. Выполнивший вход Apple ID должен владеть приложением.\n3. Поделитесь результатом из Documents/Decrypted.\n4. Удалите помощника по окончании.";
+"helperGuide.share" = "Поделиться IPA помощника";

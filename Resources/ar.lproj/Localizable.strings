@@ -1,0 +1,124 @@
+"tab.store" = "المتجر";
+"tab.files" = "الملفات";
+"tab.settings" = "الإعدادات";
+
+"common.cancel" = "إلغاء";
+"common.ok" = "حسناً";
+"common.done" = "تم";
+"common.error" = "خطأ";
+"common.refresh" = "تحديث";
+"common.share" = "مشاركة";
+"common.install" = "تثبيت";
+"common.working" = "جارٍ العمل…";
+"common.delete" = "حذف";
+"common.clear" = "مسح";
+
+"search.placeholder" = "اسم التطبيق أو معرّف الحزمة";
+"search.button" = "بحث";
+"search.lookupBundle" = "بحث بواسطة معرّف الحزمة";
+"search.hint" = "ابحث في App Store، أو اكتب معرّف حزمة (مثل com.example.app) وانقر «بحث بواسطة معرّف الحزمة».";
+"search.emptyResult" = "لم يتم العثور على تطبيقات.";
+"search.failed" = "فشل البحث";
+
+"store.noAccountTitle" = "لا يوجد حساب App Store";
+"store.noAccountMessage" = "سجّل الدخول أولاً إلى App Store على هذا الجهاز (الإعدادات ← App Store)، أو سجّل الدخول يدوياً في علامة تبويب الإعدادات. يتطلب الرجوع إلى إصدار أقدم امتلاك التطبيق بحساب Apple ID الخاص بك.";
+"store.sessionExpired" = "انتهت جلسة App Store. سجّل الدخول مرة أخرى.";
+"store.licenseRequired" = "هذا التطبيق غير موجود بعد في سجل مشترياتك.";
+"store.free" = "مجاني";
+"store.purchaseFailed" = "تعذّر الحصول على هذا التطبيق.";
+
+"auth.sapRequired" = "تتطلب Apple إجراء مصادقة موقّعاً (SAP) لا يمكن لهذا المسار على الجهاز إنتاجه. بدلاً من ذلك، سجّل الدخول عبر App Store على الجهاز.";
+"auth.needsAuthCode" = "تحتاج Apple إلى رمز تحقق من 6 أرقام. أدخله وسجّل الدخول مرة أخرى.";
+"auth.badCredentials" = "معرّف Apple ID أو كلمة المرور غير صحيحة.";
+"auth.malformed" = "كانت استجابة تسجيل الدخول غير مكتملة. حاول مرة أخرى.";
+
+"versions.title" = "الإصدارات";
+"versions.loading" = "جارٍ تحميل الإصدارات…";
+"versions.failed" = "تعذّر تحميل الإصدارات";
+"versions.tapHint" = "انقر على إصدار لتنزيله أو تثبيته أو فك تشفيره.";
+"versions.downloadOnly" = "تنزيل IPA";
+"versions.downloadInstall" = "تنزيل + تثبيت";
+
+"detail.downloading" = "جارٍ تنزيل %@…";
+"detail.downloaded" = "تم التنزيل إلى Documents/Downloads";
+"detail.decrypting" = "جارٍ فك التشفير…";
+"detail.decryptFailed" = "لم يكتمل فك التشفير";
+"detail.installStarting" = "جارٍ بدء التثبيت…";
+"detail.installDone" = "تم التثبيت.";
+"detail.installLaunched" = "تم تسليمه إلى مثبّت النظام.";
+"detail.installFailed" = "فشل التثبيت";
+"detail.verifyOk" = "تم التحقق: جميع الملفات الثنائية تُبلغ عن cryptid بقيمة 0.";
+
+
+"files.title" = "الملفات";
+"files.downloads" = "التنزيلات";
+"files.noIPA" = "لا توجد ملفات .ipa في هذا المجلد بعد.";
+"files.deleted" = "تم الحذف";
+
+"settings.account" = "الحساب";
+"settings.noAccount" = "غير مسجّل الدخول";
+"settings.email" = "Apple ID";
+"settings.password" = "كلمة المرور";
+"settings.authCode" = "رمز 2FA (6 أرقام، اختياري)";
+"settings.signIn" = "تسجيل الدخول";
+"settings.signOut" = "تسجيل الخروج (الحساب المحفوظ)";
+"settings.signInNote" = "يُنزّل أول تسجيل دخول بيانات تحقق Apple (مئات الميغابايت) ويُجهّزها على الجهاز، وقد يستغرق عدة دقائق (التقدّم في الإعدادات ← السجل). أبقِ iRewind مفتوحاً. بعد ذلك سترسل Apple رمز 2FA: أدخله وسجّل الدخول مرة أخرى. يُحفظ Apple ID وكلمة المرور في Keychain للمرة القادمة. يمكنك الإلغاء في أي وقت.";
+"settings.cancelSignIn" = "إلغاء تسجيل الدخول";
+"settings.signedIn" = "تم تسجيل الدخول";
+"settings.language" = "اللغة";
+"settings.languageNote" = "يتم تطبيق تغيير اللغة على الفور.";
+"settings.logTitle" = "السجل";
+"settings.viewLog" = "عرض السجل";
+
+"language.system" = "النظام";
+
+"files.noHelpers" = "لا توجد مساعدات بعد. أنشئ واحداً من IPA مُنزّل.";
+
+"helper.extract" = "جارٍ استخراج IPA…";
+"helper.target" = "الهدف: %@ v%@ (%@)";
+"helper.embedding" = "جارٍ تضمين التطبيق الهدف (مع SC_Info)…";
+"helper.copyingExe" = "جارٍ وضع الملف التنفيذي للمساعد…";
+"helper.resources" = "جارٍ نسخ موارد اللغة…";
+"helper.writingPlist" = "جارٍ كتابة Info.plist للمساعد…";
+"helper.zipping" = "جارٍ ضغط IPA المساعد…";
+"helper.done" = "تم: %@";
+"helper.warnNoSinf" = "تحذير: لم يتم العثور على SC_Info. قد لا يمكن فك تشفير هذا IPA.";
+"helper.verify" = "التحقق: الملف التنفيذي=%@ التطبيق المضمّن=%@ SC_Info=%@";
+"helper.ok" = "OK";
+"helper.ng" = "NG";
+"helper.none" = "مفقود";
+"helper.failExtract" = "فشل استخراج IPA: %@";
+"helper.failNoApp" = "لم يتم العثور على .app في Payload.";
+"helper.failInfo" = "تعذّرت قراءة Info.plist للتطبيق الهدف.";
+"helper.failCopy" = "فشل التضمين: %@";
+"helper.failExe" = "لم يتم العثور على الملف التنفيذي الخاص.";
+"helper.failExeCopy" = "فشل نسخ الملف التنفيذي: %@";
+"helper.failPlist" = "تعذّرت كتابة Info.plist للمساعد.";
+"helper.failZip" = "فشل الضغط: %@";
+"helper.failVerify" = "فشل التحقق من IPA المساعد الذي تم إنشاؤه.";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "يفك هذا المساعد تشفير التطبيق المضمّن تلقائياً. عند الانتهاء، شارك IPA المفكوك من Documents/Decrypted ثم احذف هذا المساعد.";
+"helperMode.dataContainerWarn" = "تحذير: يعمل هذا المساعد من حاوية بيانات تطبيق (يوجد .app الخاص به ضمن مجلد Documents، مثل LiveContainer) وليس من حاوية Bundle الخاصة بالنظام. لا يستطيع fairplayd قراءة حاويات البيانات، لذا سيفشل فك التشفير بـ ENOMEM في كل الأوضاع. ثبّت هذا المساعد بـ AltStore أو Sideloadly أو TrollStore حتى ينزلق بحزمته في حاوية Bundle ثم افتحه مرة أخرى.";
+"helperMode.doneTitle" = "انتهى فك التشفير";
+"helperMode.failedTitle" = "فشل فك التشفير";
+"helperMode.shareResult" = "مشاركة IPA المفكوك";
+
+"home.title" = "الرئيسية";
+"home.welcome" = "ماذا تريد أن تفعل؟";
+"home.downgrade" = "خفض إصدار تطبيق";
+"home.downgradeDesc" = "اختر إصداراً أقدم من App Store ونزّل ملف IPA الخاص به.";
+"home.makeHelper" = "إنشاء مساعد فك تشفير";
+"home.makeHelperDesc" = "لملف IPA مُنزّل: يبني مساعداً يفك تشفيره بموثوقية بعد تثبيته بأداة التوقيع الخاصة بك.";
+"home.accountTitle" = "تسجيل الدخول إلى App Store";
+"home.accountDevice" = "تم تسجيل الدخول بحساب الجهاز (%@)";
+"home.accountSaved" = "تم تسجيل الدخول بحساب محفوظ (%@)";
+"home.accountNone" = "غير مسجّل الدخول — يتطلب الخفض Apple ID الخاص بك. افتح الإعدادات.";
+
+"versions.makeHelper" = "إنشاء مساعد فك تشفير (موصى به)";
+"files.makeHelper" = "إنشاء مساعد فك تشفير";
+"files.helpers" = "مساعدو فك التشفير";
+"files.helpersInfo" = "المساعد نسخة من iRewind مع التطبيق الهدف مضمّناً بداخلها. ثبّته بأداة التوقيع الخاصة بك (AltStore / Sideloadly / TrollStore) وافتحه — سيفك تشفير الهدف إلى Documents/Decrypted. هذا ضروري لأن fairplayd من Apple لا يستطيع قراءة حاويات بيانات التطبيقات مثل Documents. (توجد ملفات IPA المفكوكة في Documents/Decrypted في تطبيق الملفات.)";
+"helperGuide.title" = "تم إنشاء المساعد";
+"helperGuide.steps" = "لماذا مساعد؟ لا تستطيع خدمة فك التشفير من Apple (fairplayd) قراءة حاويات بيانات التطبيقات مثل Documents، لذا لا يمكن فك تشفير IPA مُنزّل في مكانه — يجب أن يعيش الهدف داخل حزمة تطبيق مثبت.\n\n1. شارك IPA هذا المساعد مع أداة التوقيع الخاصة بك (AltStore / Sideloadly / TrollStore) وثبّته بحيث ينزلق في حاوية Bundle الخاصة بالنظام (التثبيت في حاوية بيانات، مثل Documents/Applications في LiveContainer، لا يمكنه فك التشفير).\n2. افتح «iRewind Helper» — سيفك التشفير تلقائياً. يجب أن يمتلك Apple ID المسجّل الدخول التطبيق.\n3. شارك النتيجة من Documents/Decrypted.\n4. احذف المساعد عند الانتهاء.";
+"helperGuide.share" = "مشاركة IPA المساعد";

@@ -1,0 +1,124 @@
+"tab.store" = "商店";
+"tab.files" = "檔案";
+"tab.settings" = "設定";
+
+"common.cancel" = "取消";
+"common.ok" = "好";
+"common.done" = "完成";
+"common.error" = "錯誤";
+"common.refresh" = "重新整理";
+"common.share" = "分享";
+"common.install" = "安裝";
+"common.working" = "處理中…";
+"common.delete" = "刪除";
+"common.clear" = "清除";
+
+"search.placeholder" = "應用程式名稱或 Bundle ID";
+"search.button" = "搜尋";
+"search.lookupBundle" = "依 Bundle ID 查找";
+"search.hint" = "搜尋 App Store，或輸入 Bundle ID（例如 com.example.app）並點「依 Bundle ID 查找」。";
+"search.emptyResult" = "找不到應用程式。";
+"search.failed" = "搜尋失敗";
+
+"store.noAccountTitle" = "無 App Store 帳戶";
+"store.noAccountMessage" = "請先在此裝置上登入 App Store（設定 → App Store），或在「設定」標籤頁手動登入。降級需要擁有此應用程式的 Apple ID。";
+"store.sessionExpired" = "App Store 工作階段已過期。請重新登入。";
+"store.licenseRequired" = "尚未在購買記錄中找到此應用程式。";
+"store.free" = "免費";
+"store.purchaseFailed" = "無法取得此應用程式。";
+
+"auth.sapRequired" = "Apple 要求經簽署的身分驗證（SAP），此裝置路徑無法產生。請改用裝置上的 App Store 登入。";
+"auth.needsAuthCode" = "Apple 需要 6 位數驗證碼。請輸入後重新登入。";
+"auth.badCredentials" = "Apple ID 或密碼不正確。";
+"auth.malformed" = "登入回應不完整。請重試。";
+
+"versions.title" = "版本";
+"versions.loading" = "正在載入版本…";
+"versions.failed" = "無法載入版本";
+"versions.tapHint" = "點按版本即可下載、安裝或解密。";
+"versions.downloadOnly" = "下載 IPA";
+"versions.downloadInstall" = "下載並安裝";
+
+"detail.downloading" = "正在下載 %@…";
+"detail.downloaded" = "已下載到 Documents/Downloads";
+"detail.decrypting" = "正在解密…";
+"detail.decryptFailed" = "解密未完成";
+"detail.installStarting" = "正在開始安裝…";
+"detail.installDone" = "已安裝。";
+"detail.installLaunched" = "已交給系統安裝程式。";
+"detail.installFailed" = "安裝失敗";
+"detail.verifyOk" = "驗證通過：所有二進位檔的 cryptid 均為 0。";
+
+
+"files.title" = "檔案";
+"files.downloads" = "下載清單";
+"files.noIPA" = "此資料夾中尚無 .ipa。";
+"files.deleted" = "已刪除";
+
+"settings.account" = "帳戶";
+"settings.noAccount" = "未登入";
+"settings.email" = "Apple ID";
+"settings.password" = "密碼";
+"settings.authCode" = "雙重驗證碼（6 位數，可選）";
+"settings.signIn" = "登入";
+"settings.signOut" = "登出（已儲存帳戶）";
+"settings.signInNote" = "首次登入會下載 Apple 的驗證資料（數百 MB）並在裝置上準備，可能需要數分鐘（進度見設定 → 日誌）。請保持 iRewind 開啟。隨後 Apple 會傳送驗證碼：輸入後再次登入。您的 Apple ID 和密碼會保存在鑰匙圈中以便下次使用。可隨時取消。";
+"settings.cancelSignIn" = "取消登入";
+"settings.signedIn" = "已登入";
+"settings.language" = "語言";
+"settings.languageNote" = "語言變更會立即生效。";
+"settings.logTitle" = "日誌";
+"settings.viewLog" = "查看日誌";
+
+"language.system" = "跟隨系統";
+
+"files.noHelpers" = "尚無助手。從已下載的 IPA 建立一個。";
+
+"helper.extract" = "正在解壓縮 IPA…";
+"helper.target" = "目標：%@ v%@ (%@)";
+"helper.embedding" = "正在嵌入目標應用程式（含 SC_Info）…";
+"helper.copyingExe" = "正在放置助手可執行檔…";
+"helper.resources" = "正在複製語言資源…";
+"helper.writingPlist" = "正在寫入助手 Info.plist…";
+"helper.zipping" = "正在壓縮助手 IPA…";
+"helper.done" = "完成：%@";
+"helper.warnNoSinf" = "警告：找不到 SC_Info。此 IPA 可能無法解密。";
+"helper.verify" = "驗證：可執行檔=%@ 嵌入應用程式=%@ SC_Info=%@";
+"helper.ok" = "OK";
+"helper.ng" = "NG";
+"helper.none" = "缺失";
+"helper.failExtract" = "解壓縮 IPA 失敗：%@";
+"helper.failNoApp" = "未在 Payload 下找到 .app。";
+"helper.failInfo" = "無法讀取目標應用程式的 Info.plist。";
+"helper.failCopy" = "嵌入失敗：%@";
+"helper.failExe" = "找不到自身可執行檔。";
+"helper.failExeCopy" = "複製可執行檔失敗：%@";
+"helper.failPlist" = "無法寫入助手 Info.plist。";
+"helper.failZip" = "壓縮失敗：%@";
+"helper.failVerify" = "助手 IPA 驗證失敗。";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "此助手會自動解密嵌入的應用程式。完成後，從 Documents/Decrypted 分享解密後的 IPA，並刪除此助手。";
+"helperMode.dataContainerWarn" = "警告：此助手執行於應用程式資料容器中（其 .app 位於 Documents 資料夾下，如 LiveContainer），而非系統 Bundle 容器。fairplayd 無法讀取資料容器，因此所有模式都會以 ENOMEM 失敗。請用 AltStore、Sideloadly 或 TrollStore 重新安裝，使其進入 Bundle 容器後再開啟。";
+"helperMode.doneTitle" = "解密完成";
+"helperMode.failedTitle" = "解密失敗";
+"helperMode.shareResult" = "分享解密後的 IPA";
+
+"home.title" = "主頁";
+"home.welcome" = "您想做什麼？";
+"home.downgrade" = "為應用程式降級";
+"home.downgradeDesc" = "從 App Store 選擇舊版本並下載其 IPA。";
+"home.makeHelper" = "建立解密助手";
+"home.makeHelperDesc" = "適用於已下載的 IPA：產生助手，安裝後可可靠解密。";
+"home.accountTitle" = "App Store 登入";
+"home.accountDevice" = "已使用裝置帳戶登入（%@）";
+"home.accountSaved" = "已使用儲存的帳戶登入（%@）";
+"home.accountNone" = "未登入——降級需要您的 Apple ID。請開啟設定。";
+
+"versions.makeHelper" = "建立解密助手（推薦）";
+"files.makeHelper" = "建立解密助手";
+"files.helpers" = "解密助手";
+"files.helpersInfo" = "助手是嵌入了目標應用程式的 iRewind 副本。用您的簽署工具（AltStore / Sideloadly / TrollStore）安裝並開啟它，即可將目標解密到 Documents/Decrypted。由於 Apple 的 fairplayd 無法讀取 Documents 等資料容器，因此需要此方式。（解密後的 IPA 位於「檔案」App 的 Documents/Decrypted 中。）";
+"helperGuide.title" = "助手已建立";
+"helperGuide.steps" = "為什麼需要助手？Apple 的解密服務（fairplayd）無法讀取 Documents 等資料容器，因此下載的 IPA 無法就地解密——目標必須位於已安裝應用程式的套件內。\n\n1. 將此助手 IPA 分享給您的簽署工具（AltStore / Sideloadly / TrollStore）並安裝到系統 Bundle 容器中（安裝到資料容器，如 LiveContainer 的 Documents/Applications，無法解密）。\n2. 開啟「iRewind Helper」即可自動解密。登入的 Apple ID 必須擁有該應用程式。\n3. 從 Documents/Decrypted 分享結果。\n4. 完成後刪除助手。";
+"helperGuide.share" = "分享助手 IPA";

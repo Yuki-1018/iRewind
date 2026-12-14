@@ -1,0 +1,124 @@
+"tab.store" = "Cửa hàng";
+"tab.files" = "Tệp";
+"tab.settings" = "Cài đặt";
+
+"common.cancel" = "Hủy";
+"common.ok" = "OK";
+"common.done" = "Xong";
+"common.error" = "Lỗi";
+"common.refresh" = "Làm mới";
+"common.share" = "Chia sẻ";
+"common.install" = "Cài đặt";
+"common.working" = "Đang xử lý…";
+"common.delete" = "Xóa";
+"common.clear" = "Xóa";
+
+"search.placeholder" = "Tên ứng dụng hoặc Bundle ID";
+"search.button" = "Tìm kiếm";
+"search.lookupBundle" = "Tra cứu Bundle ID";
+"search.hint" = "Tìm trên App Store, hoặc nhập Bundle ID (ví dụ com.example.app) và chạm vào “Tra cứu Bundle ID”.";
+"search.emptyResult" = "Không tìm thấy ứng dụng nào.";
+"search.failed" = "Tìm kiếm thất bại";
+
+"store.noAccountTitle" = "Chưa có tài khoản App Store";
+"store.noAccountMessage" = "Trước tiên hãy đăng nhập App Store trên thiết bị này (Cài đặt → App Store), hoặc đăng nhập thủ công ở tab Cài đặt. Hạ cấp cần một Apple ID sở hữu ứng dụng này.";
+"store.sessionExpired" = "Phiên App Store đã hết hạn. Hãy đăng nhập lại.";
+"store.licenseRequired" = "Ứng dụng này chưa có trong lịch sử mua hàng của bạn.";
+"store.free" = "Miễn phí";
+"store.purchaseFailed" = "Không thể lấy được ứng dụng này.";
+
+"auth.sapRequired" = "Apple yêu cầu thao tác xác thực đã ký (SAP) mà đường dẫn trên thiết bị này không tạo ra được. Thay vào đó, hãy đăng nhập App Store trên thiết bị.";
+"auth.needsAuthCode" = "Apple cần mã xác minh 6 chữ số. Nhập mã và đăng nhập lại.";
+"auth.badCredentials" = "Apple ID hoặc mật khẩu không đúng.";
+"auth.malformed" = "Phản hồi đăng nhập không đầy đủ. Hãy thử lại.";
+
+"versions.title" = "Phiên bản";
+"versions.loading" = "Đang tải phiên bản…";
+"versions.failed" = "Không thể tải phiên bản";
+"versions.tapHint" = "Chạm vào một phiên bản để tải xuống, cài đặt hoặc giải mã.";
+"versions.downloadOnly" = "Tải IPA";
+"versions.downloadInstall" = "Tải xuống + Cài đặt";
+
+"detail.downloading" = "Đang tải %@…";
+"detail.downloaded" = "Đã tải xuống Documents/Downloads";
+"detail.decrypting" = "Đang giải mã…";
+"detail.decryptFailed" = "Giải mã chưa hoàn tất";
+"detail.installStarting" = "Đang bắt đầu cài đặt…";
+"detail.installDone" = "Đã cài đặt.";
+"detail.installLaunched" = "Đã giao cho trình cài đặt hệ thống.";
+"detail.installFailed" = "Cài đặt thất bại";
+"detail.verifyOk" = "Đã xác minh: mọi nhị phân đều báo cáo cryptid 0.";
+
+
+"files.title" = "Tệp";
+"files.downloads" = "Đã tải xuống";
+"files.noIPA" = "Thư mục này chưa có .ipa nào.";
+"files.deleted" = "Đã xóa";
+
+"settings.account" = "Tài khoản";
+"settings.noAccount" = "Chưa đăng nhập";
+"settings.email" = "Apple ID";
+"settings.password" = "Mật khẩu";
+"settings.authCode" = "Mã 2FA (6 chữ số, tùy chọn)";
+"settings.signIn" = "Đăng nhập";
+"settings.signOut" = "Đăng xuất (tài khoản đã lưu)";
+"settings.signInNote" = "Lần đăng nhập đầu tiên sẽ tải dữ liệu xác minh của Apple (vài trăm MB) và chuẩn bị trên thiết bị, có thể mất vài phút (tiến trình ở Cài đặt → Nhật ký). Hãy giữ iRewind mở. Sau đó Apple sẽ gửi mã 2FA: nhập mã và đăng nhập lại. Apple ID và mật khẩu của bạn được lưu trong Keychain cho lần sau. Bạn có thể hủy bất cứ lúc nào.";
+"settings.cancelSignIn" = "Hủy đăng nhập";
+"settings.signedIn" = "Đã đăng nhập";
+"settings.language" = "Ngôn ngữ";
+"settings.languageNote" = "Ngôn ngữ thay đổi sẽ áp dụng ngay.";
+"settings.logTitle" = "Nhật ký";
+"settings.viewLog" = "Xem nhật ký";
+
+"language.system" = "Hệ thống";
+
+"files.noHelpers" = "Chưa có trợ lý nào. Hãy tạo từ một IPA đã tải xuống.";
+
+"helper.extract" = "Đang giải nén IPA…";
+"helper.target" = "Mục tiêu: %@ v%@ (%@)";
+"helper.embedding" = "Đang nhúng ứng dụng mục tiêu (kèm SC_Info)…";
+"helper.copyingExe" = "Đang đặt tệp thực thi của trợ lý…";
+"helper.resources" = "Đang sao chép tài nguyên ngôn ngữ…";
+"helper.writingPlist" = "Đang viết Info.plist của trợ lý…";
+"helper.zipping" = "Đang nén IPA của trợ lý…";
+"helper.done" = "Xong: %@";
+"helper.warnNoSinf" = "Cảnh báo: không tìm thấy SC_Info. IPA này có thể không giải mã được.";
+"helper.verify" = "Xác minh: tệp thực thi=%@ ứng dụng nhúng=%@ SC_Info=%@";
+"helper.ok" = "OK";
+"helper.ng" = "NG";
+"helper.none" = "thiếu";
+"helper.failExtract" = "Giải nén IPA thất bại: %@";
+"helper.failNoApp" = "Không tìm thấy .app nào trong Payload.";
+"helper.failInfo" = "Không thể đọc Info.plist của ứng dụng mục tiêu.";
+"helper.failCopy" = "Nhúng thất bại: %@";
+"helper.failExe" = "Không tìm thấy tệp thực thi của chính ứng dụng.";
+"helper.failExeCopy" = "Sao chép tệp thực thi thất bại: %@";
+"helper.failPlist" = "Không thể viết Info.plist của trợ lý.";
+"helper.failZip" = "Nén thất bại: %@";
+"helper.failVerify" = "Xác minh IPA trợ lý đã tạo thất bại.";
+
+"helperMode.title" = "iRewind Helper";
+"helperMode.explain" = "Trợ lý này tự động giải mã ứng dụng được nhúng. Khi xong, hãy chia sẻ IPA đã giải mã từ Documents/Decrypted rồi xóa trợ lý này.";
+"helperMode.dataContainerWarn" = "Cảnh báo: trợ lý này đang chạy từ vùng chứa dữ liệu ứng dụng (.app nằm trong thư mục Documents, ví dụ LiveContainer), không phải vùng chứa Bundle của hệ thống. fairplayd không thể đọc vùng chứa dữ liệu, nên giải mã sẽ thất bại với ENOMEM ở mọi chế độ. Hãy cài trợ lý này bằng AltStore, Sideloadly hoặc TrollStore để gói của nó nằm trong vùng chứa Bundle rồi mở lại.";
+"helperMode.doneTitle" = "Giải mã hoàn tất";
+"helperMode.failedTitle" = "Giải mã thất bại";
+"helperMode.shareResult" = "Chia sẻ IPA đã giải mã";
+
+"home.title" = "Trang chủ";
+"home.welcome" = "Bạn muốn làm gì?";
+"home.downgrade" = "Hạ cấp ứng dụng";
+"home.downgradeDesc" = "Chọn một phiên bản cũ hơn từ App Store và tải IPA của nó.";
+"home.makeHelper" = "Tạo trợ lý giải mã";
+"home.makeHelperDesc" = "Dành cho IPA đã tải xuống: tạo một trợ lý sẽ giải mã tin cậy sau khi bạn cài bằng công cụ ký.";
+"home.accountTitle" = "Đăng nhập App Store";
+"home.accountDevice" = "Đã đăng nhập bằng tài khoản thiết bị (%@)";
+"home.accountSaved" = "Đã đăng nhập bằng tài khoản đã lưu (%@)";
+"home.accountNone" = "Chưa đăng nhập — hạ cấp cần Apple ID của bạn. Hãy mở Cài đặt.";
+
+"versions.makeHelper" = "Tạo trợ lý giải mã (khuyên dùng)";
+"files.makeHelper" = "Tạo trợ lý giải mã";
+"files.helpers" = "Trợ lý giải mã";
+"files.helpersInfo" = "Trợ lý là một bản sao của iRewind với ứng dụng mục tiêu được nhúng. Hãy cài bằng công cụ ký của bạn (AltStore / Sideloadly / TrollStore) và mở nó — nó sẽ giải mã mục tiêu vào Documents/Decrypted. Điều này cần thiết vì fairplayd của Apple không thể đọc các vùng chứa dữ liệu ứng dụng như Documents. (IPA đã giải mã nằm trong Documents/Decrypted trong ứng dụng Tệp.)";
+"helperGuide.title" = "Đã tạo trợ lý";
+"helperGuide.steps" = "Tại sao cần trợ lý? Dịch vụ giải mã của Apple (fairplayd) không thể đọc các vùng chứa dữ liệu ứng dụng như Documents, nên IPA đã tải xuống không thể giải mã tại chỗ — mục tiêu phải nằm trong gói của một ứng dụng đã cài đặt.\n\n1. Chia sẻ IPA trợ lý này cho công cụ ký của bạn (AltStore / Sideloadly / TrollStore) và cài sao cho nó nằm trong vùng chứa Bundle của hệ thống (cài vào vùng chứa dữ liệu, ví dụ Documents/Applications của LiveContainer, sẽ không giải mã được).\n2. Mở “iRewind Helper” — nó sẽ tự động giải mã. Apple ID đã đăng nhập phải sở hữu ứng dụng.\n3. Chia sẻ kết quả từ Documents/Decrypted.\n4. Xóa trợ lý khi xong.";
+"helperGuide.share" = "Chia sẻ IPA trợ lý";
