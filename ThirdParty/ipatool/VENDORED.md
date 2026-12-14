@@ -14,9 +14,11 @@ standalone iOS build script. Some `pkg/appstore` functionality (search,
 owned-apps, revoke, macOS download) is not reachable from the bridge
 but is kept to limit divergence from the fork.
 
-`internal/store/profile/data_generated.go` is generated data (base64)
+`internal/store/profile/data_generated*.go` is generated data (base64)
 derived from an Apple macOS dyld shared cache; it is required at
-runtime. `internal/store/profilegen/` is its generator, kept for
+runtime. It is split across several files (string parts concatenated
+in `data_generated.go`) for repository hosting limits; content is
+unchanged from the generated original. `internal/store/profilegen/` is its generator, kept for
 provenance; regenerating it requires the pinned macOS cache input,
 which is not included.
 
