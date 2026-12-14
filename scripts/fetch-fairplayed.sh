@@ -15,12 +15,12 @@ if [ -f "$DEST/.fetched-$COMMIT" ] && [ "${1:-}" != "--force" ]; then
 fi
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/irewind-fairplayed.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT HUP INT TERM
-echo "[*] Cloning FairPlayed @ $COMMIT…"
+echo "[*] Cloning FairPlayed @ ${COMMIT}..."
 git clone -q https://github.com/morzelowski/FairPlayed.git "$TMP/FairPlayed"
 git -C "$TMP/FairPlayed" checkout -q "$COMMIT"
 mkdir -p "$DEST"
 cp "$TMP/FairPlayed/FairPlayed/FairPlayed/fpcore.c" "$TMP/FairPlayed/FairPlayed/FairPlayed/fpcore.h" "$DEST/"
-echo "[*] Applying patches/fairplayed.patch…"
+echo "[*] Applying patches/fairplayed.patch..."
 (cd "$DEST" && patch -p1 --no-backup-if-mismatch < "$ROOT/patches/fairplayed.patch")
 touch "$DEST/.fetched-$COMMIT"
 echo "[*] FairPlayed core ready in ThirdParty/FairPlayed/"
