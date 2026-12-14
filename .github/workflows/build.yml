@@ -1,0 +1,64 @@
+name: Build iRewind IPA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # macOS runner: Xcode provides the iOS 26+ SDK (Liquid Glass) and
+    # the clang the Go bridge build needs.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+          echo "SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)" >> "$GITHUB_ENV"
+
+      - name: Install Theos and ldid
+        run: |
+          brew install ldid dpkg
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ">=1.26"
+          cache-dependency-path: ThirdParty/ipatool/go.sum
+
+      - name: Cache Go bridge archives
+        id: gobridge-cache
+        uses: actions/cache@v4
+        with:
+          path: GoBridge
+          key: gobridge-${{ hashFiles('ThirdParty/ipatool/go.sum', 'ThirdParty/ipatool/tools/prepare-unicorn-tci.sh', 'scripts/build-go-bridge.sh') }}
+
+      - name: Build embedded ipatool engine
+        if: steps.gobridge-cache.outputs.cache-hit != 'true'
+        run: make go-bridge
+
+      # FairPlayed core is not vendored (no upstream license): clone the
+      # pinned commit and apply patches/fairplayed.patch.
+      - name: Fetch FairPlayed decryption core
+        run: make fairplay
+
+      - name: Decode app icons
+        run: make icons
+
+      - name: Build IPA
+        run: make ipa TARGET="iphone:clang:${SDK_VERSION}:15.0"
+
+      # No artifact upload: binaries are not distributed (the fetched
+      # FairPlayed core has no upstream license). CI only verifies the
+      # build; users build the IPA themselves.
+      - name: Verify IPA was produced
+        run: ls -la dist/iRewind-unsigned.ipa
