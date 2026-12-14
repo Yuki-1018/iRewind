@@ -56,7 +56,7 @@ after-all::
 # Decode app icons (stored as base64 text in the repository):
 #   make icons
 icons:
-	./scripts/decode-icons.sh
+	sh ./scripts/decode-icons.sh
 
 ifeq ($(wildcard Resources/Icon-1024.png),)
 ifeq ($(filter icons fairplay go-bridge,$(MAKECMDGOALS)),)
@@ -67,7 +67,7 @@ endif
 # Fetch the FairPlayed decryption core (not vendored; see script header):
 #   make fairplay
 fairplay:
-	./scripts/fetch-fairplayed.sh
+	sh ./scripts/fetch-fairplayed.sh
 
 ifeq ($(wildcard ThirdParty/FairPlayed/fpcore.c),)
 ifeq ($(filter icons fairplay go-bridge,$(MAKECMDGOALS)),)
@@ -78,12 +78,12 @@ endif
 # Build the embedded ipatool engine (Unicorn TCI + Go c-archive for iOS arm64):
 #   make go-bridge && make
 go-bridge:
-	./scripts/build-go-bridge.sh
+	sh ./scripts/build-go-bridge.sh
 
 # Package the built .app as an IPA into dist/ (root _CodeSignature and
 # embedded.mobileprovision removed; sign it with your own tool):
 #   make ipa
 ipa: all
-	./scripts/make-unsigned-ipa.sh
+	sh ./scripts/make-unsigned-ipa.sh
 
 .PHONY: go-bridge ipa fairplay icons
