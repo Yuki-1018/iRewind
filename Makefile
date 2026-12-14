@@ -59,7 +59,7 @@ icons:
 	./scripts/decode-icons.sh
 
 ifeq ($(wildcard Resources/Icon-1024.png),)
-ifeq ($(filter icons,$(MAKECMDGOALS)),)
+ifeq ($(filter icons fairplay go-bridge,$(MAKECMDGOALS)),)
 $(error Resources/Icon-*.png missing; run `make icons` first)
 endif
 endif
@@ -70,7 +70,7 @@ fairplay:
 	./scripts/fetch-fairplayed.sh
 
 ifeq ($(wildcard ThirdParty/FairPlayed/fpcore.c),)
-ifeq ($(filter fairplay,$(MAKECMDGOALS)),)
+ifeq ($(filter icons fairplay go-bridge,$(MAKECMDGOALS)),)
 $(error ThirdParty/FairPlayed/fpcore.c missing; run `make fairplay` first)
 endif
 endif
