@@ -23,7 +23,7 @@ iRewind_FILES := \
 	$(shell find ThirdParty/MBProgressHUD -name '*.m' | sort) \
 	ThirdParty/FairPlayed/fpcore.c
 
-iRewind_FRAMEWORKS := Foundation UIKit CoreGraphics QuartzCore Security UniformTypeIdentifiers MobileCoreServices
+iRewind_FRAMEWORKS := Foundation UIKit CoreGraphics QuartzCore CoreImage Security UniformTypeIdentifiers MobileCoreServices
 iRewind_LIBRARIES := archive z
 iRewind_CFLAGS := -fobjc-arc -I. -IiRewind -IiRewind/Store -IiRewind/Decrypt -IiRewind/Install -IiRewind/UI -IiRewind/Helper -IThirdParty -IThirdParty/MBProgressHUD -IThirdParty/FairPlayed -Wno-deprecated-declarations -Wno-unused-parameter -Wno-comment -Wno-unused-property-ivar -Wno-nullability-completeness -Wno-shadow
 # UIKit headers import UIUtilities, which lives in SubFrameworks in

@@ -4,6 +4,9 @@
 #import "IRLocalize.h"
 #import "IRPaths.h"
 
+#import <UIKit/UIKit.h>
+#import <CoreImage/CoreImage.h>
+
 #import <sys/stat.h>
 #include <unistd.h>
 
@@ -16,6 +19,10 @@ static NSString *const IRHelperBundleName = @"HelperDecrypt.app";
 /* embed_ipa.sh SINF replication: copy the main .sinf to every
  * SinfReplicationPaths location in SC_Info/Manifest.plist. */
 + (NSUInteger)replicateSinfIn:(NSString *)embeddedAppDir;
+/* Color-inverted copy of an app icon, so the helper is visually distinct
+ * from iRewind on the Home Screen. nil on failure (caller copies the
+ * original icon instead). */
++ (NSData *)invertedIconPNGAtPath:(NSString *)path;
 @end
 
 @implementation IRHelperBuilder
@@ -158,12 +165,38 @@ static NSString *const IRHelperBundleName = @"HelperDecrypt.app";
     }
 
     /* App icons (legacy Icon-*.png at the bundle root) travel with the
-     * helper too, so it does not fall back to a generic placeholder. */
+     * helper too, color-inverted so the helper is visually distinct from
+     * iRewind on the Home Screen. Falls back to the original icon if
+     * inversion fails. */
     for (NSString *name in [fm contentsOfDirectoryAtPath:resourcePath error:nil]) {
         if (![name hasPrefix:@"Icon-"] || ![name.pathExtension isEqualToString:@"png"]) continue;
         NSString *src = [resourcePath stringByAppendingPathComponent:name];
         NSString *dst = [helperApp stringByAppendingPathComponent:name];
-        [fm copyItemAtPath:src toPath:dst error:nil];
+        NSData *inverted = [self invertedIconPNGAtPath:src];
+        if (inverted) {
+            [inverted writeToFile:dst atomically:YES];
+        } else {
+            [fm copyItemAtPath:src toPath:dst error:nil];
+        }
+    }
+
+    /* Localized Home Screen name: write InfoPlist.strings into each copied
+     * .lproj using that language's helperMode.title, so iOS picks the name
+     * matching the system language automatically. The helper has no
+     * language setting of its own (it starts decrypting on launch); its UI
+     * strings already follow the system language via IRLocalized(). */
+    for (NSString *name in [fm contentsOfDirectoryAtPath:helperApp error:nil]) {
+        if (![name.pathExtension isEqualToString:@"lproj"]) continue;
+        NSString *lproj = [helperApp stringByAppendingPathComponent:name];
+        NSBundle *bundle = [NSBundle bundleWithPath:lproj];
+        NSString *title = [bundle localizedStringForKey:@"helperMode.title"
+                                                  value:@"iRewind Helper"
+                                                  table:@"Localizable"];
+        if (!title.length) title = @"iRewind Helper";
+        NSDictionary *strings = @{@"CFBundleDisplayName": title,
+                                  @"CFBundleName": title};
+        [strings writeToFile:[lproj stringByAppendingPathComponent:@"InfoPlist.strings"]
+                  atomically:YES];
     }
 
     emit(IRLocalized(@"helper.writingPlist"));
@@ -296,6 +329,27 @@ static NSString *const IRHelperBundleName = @"HelperDecrypt.app";
         [out appendString:ok ? [NSString stringWithCharacters:&c length:1] : @"_"];
     }
     return out.length ? out : @"app";
+}
+
++ (NSData *)invertedIconPNGAtPath:(NSString *)path {
+    CIImage *image = [CIImage imageWithContentsOfURL:[NSURL fileURLWithPath:path]];
+    if (!image) return nil;
+    CIFilter *filter = [CIFilter filterWithName:@"CIColorInvert"];
+    [filter setValue:image forKey:kCIInputImageKey];
+    CIImage *output = filter.outputImage;
+    if (!output) return nil;
+    static CIContext *context;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        context = [CIContext contextWithOptions:@{kCIContextUseSoftwareRenderer: @YES}];
+    });
+    CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+    NSData *png = [context PNGRepresentationOfImage:output
+                                             format:kCIFormatRGBA8
+                                         colorSpace:space
+                                            options:@{}];
+    CGColorSpaceRelease(space);
+    return png;
 }
 
 @end
