@@ -4,8 +4,26 @@
 
 + (void)prepare {
     NSFileManager *fm = NSFileManager.defaultManager;
-    for (NSString *p in @[[self downloads], [self decrypted], [self helpers], [self work]]) {
+    /* Only the folders this mode actually uses: the main app never writes
+     * decrypted IPAs (the helper does, in its own container), and the
+     * helper never downloads or builds helpers. Creating all four in both
+     * modes left a permanently empty Documents/Decrypted in the main app
+     * (and empty Downloads/Helpers in the helper). */
+    NSArray<NSString *> *needed = [self isHelperMode]
+        ? @[[self decrypted], [self work]]
+        : @[[self downloads], [self helpers], [self work]];
+    for (NSString *p in needed) {
         [fm createDirectoryAtPath:p withIntermediateDirectories:YES attributes:nil error:nil];
+    }
+    /* Clean up the unused folders earlier versions created, but only when
+     * empty — never delete anything the user put there. */
+    NSArray<NSString *> *unused = [self isHelperMode]
+        ? @[[self downloads], [self helpers]]
+        : @[[self decrypted]];
+    for (NSString *p in unused) {
+        if ([fm contentsOfDirectoryAtPath:p error:nil].count == 0) {
+            [fm removeItemAtPath:p error:nil];
+        }
     }
 }
 

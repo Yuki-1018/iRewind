@@ -82,8 +82,8 @@ static NSString *IRFileSize(NSString *path) {
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    /* What a helper is and why it exists (decrypted IPAs themselves live
-     * in Documents/Decrypted, browsable in the Files app). */
+    /* What a helper is and why it exists (decrypted IPAs land in the
+     * helper's own Documents/Decrypted, not this app's). */
     return section == 1 ? IRLocalized(@"files.helpersInfo") : nil;
 }
 
