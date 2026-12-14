@@ -1,0 +1,8 @@
+Package: com.yuki1018.irewind
+Name: iRewind
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: On-device App Store downgrade, FairPlay decryption and IPA install (no signing)
+Maintainer: yuki1018
+Section: Applications
+Depends: firmware (>= 15.0)

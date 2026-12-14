@@ -1,0 +1,42 @@
+# Build artifacts
+.theos/
+packages/
+dist/
+build/
+DerivedData/
+*.deb
+*.ipa
+*.dSYM/
+*.o
+*.d
+
+# Embedded ipatool engine archives (rebuild with: make go-bridge)
+ThirdParty/FairPlayed/
+Resources/Icon-*.png
+GoBridge/*.a
+GoBridge/libPancakeIPATool.h
+!GoBridge/.gitkeep
+
+# Signing material and secrets: never commit
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env
+*.key
+*.pem
+id_rsa*
+credentials*
+
+# Logs and local backups (may contain account details / signed URLs)
+*.log
+*.tgz
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+xcuserdata/
+*.swp
+*~
