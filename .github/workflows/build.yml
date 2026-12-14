@@ -56,9 +56,13 @@ jobs:
 
       - name: Build IPA
         run: make ipa TARGET="iphone:clang:${SDK_VERSION}:15.0"
-
-      # No artifact upload: binaries are not distributed (the fetched
-      # FairPlayed core has no upstream license). CI only verifies the
-      # build; users build the IPA themselves.
       - name: Verify IPA was produced
         run: ls -la dist/iRewind-unsigned.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iRewind-unsigned-IPA
+          path: dist/iRewind-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
